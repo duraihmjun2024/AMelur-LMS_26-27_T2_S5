@@ -637,7 +637,7 @@
       }
     ];
 
-    const GAME_PAGE_ROUTES = {
+const GAME_PAGE_ROUTES = {
       'M514a': 'T2_NovW3_M514a.html',
       'M514':  'T2_NovW3_M514a.html',
       'M05':   'T2_NovW3_M514a.html',
@@ -645,15 +645,15 @@
       'M515':  'T2_NovW3_M514a.html',
       'M510':  'T2_NovW3_M514a.html',
       'M511':  'T2_NovW3_M514a.html',
-      'M512':  'T2_NovW3_M514a.html'
+      'M512':  'T2_NovW3_M514a.html',
+      'E529':  'T2_NovW3_E529.html'
     };
 
     function isGameCodeReady(code) {
       if (!code) return false;
       const upper = code.trim().toUpperCase();
-      return upper.startsWith('M514') || upper === 'M05' || Boolean(GAME_PAGE_ROUTES[code.trim()]);
+      return upper.startsWith('M514') || upper === 'M05' || upper === 'E529' || Boolean(GAME_PAGE_ROUTES[code.trim()]);
     }
-
     let selectedGameCode = 'M514a';
     let selectedGameMeta = { code: 'M514a', stdLabel: 'Std-5', subject: 'Maths', slot: 'Nov W3' };
     let activeStandard = 5;
