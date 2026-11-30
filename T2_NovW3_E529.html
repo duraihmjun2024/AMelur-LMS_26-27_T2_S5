@@ -32,7 +32,6 @@
       transition: transform 0.15s ease;
     }
 
-    /* Level-specific Textbook Header Themes */
     .textbook-header-l1 { background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%); border-bottom: 4px solid #0369a1; }
     .textbook-header-l2 { background: linear-gradient(90deg, #0d9488 0%, #14b8a6 55%, #2dd4bf 100%); border-bottom: 4px solid #0f766e; }
     .textbook-header-l3 { background: linear-gradient(90deg, #7c3aed 0%, #8b5cf6 55%, #a78bfa 100%); border-bottom: 4px solid #5b21b6; }
@@ -51,7 +50,6 @@
       font-weight: 800;
     }
 
-    /* Yellow Scrolling How-to-Play Marquee */
     .how-to-play-marquee {
       flex: 1 1 260px;
       min-width: 190px;
@@ -81,7 +79,6 @@
       100% { transform: translateX(-100%); }
     }
 
-    /* Compact Top Audio Control Table */
     .audio-ctrl-table {
       width: 100%;
       border-collapse: collapse;
@@ -159,12 +156,11 @@
       50% { transform: scale(1.06); }
     }
 
-    /* Word Bank Pills & Inline Passage Blanks (Level 6.1) */
     .word-pill-card {
       background: #ffffff;
       border: 2px solid #b91c1c;
       border-radius: 999px;
-      padding: 4px 12px;
+      padding: 4px 13px;
       font-weight: 800;
       color: #0f172a;
       box-shadow: 0 2px 0 #991b1b;
@@ -186,19 +182,19 @@
     .word-pill-card.selected {
       background: #fef08a;
       border-color: #0f172a;
-      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.5);
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.55);
     }
     .word-pill-card.used {
-      opacity: 0.3;
+      opacity: 0.28;
       pointer-events: none;
-      filter: grayscale(0.7);
+      filter: grayscale(0.75);
     }
 
     .blank-slot-inline {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 135px;
+      min-width: 145px;
       height: 30px;
       padding: 0 10px;
       margin: 0 4px;
@@ -236,7 +232,7 @@
       align-items: center;
       justify-content: center;
       width: 54px;
-      height: 48px;
+      height: 46px;
       border: 2px solid #b91c1c;
       border-radius: 12px;
       background: #ffffff;
@@ -245,7 +241,6 @@
       box-shadow: 0 2px 4px rgba(0,0,0,0.08);
     }
 
-    /* Generic Inputs & Selects for Levels 2–8 */
     .eng-select {
       border: 2px solid #0284c7;
       border-radius: 9px;
@@ -256,16 +251,7 @@
       outline: none;
       cursor: pointer;
     }
-    .eng-input {
-      border: 2px solid #64748b;
-      border-radius: 9px;
-      background: #ffffff;
-      color: #0f172a;
-      font-weight: 800;
-      padding: 4px 10px;
-      outline: none;
-    }
-    .eng-input:focus, .eng-select:focus {
+    .eng-select:focus {
       border-color: #0284c7;
       box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.25);
     }
@@ -279,7 +265,6 @@
       background: #fef2f2 !important;
     }
 
-    /* Match Nodes (Level 5) */
     .match-node {
       border: 2.5px solid #cbd5e1;
       background: #ffffff;
@@ -307,7 +292,6 @@
       background: #fee2e2 !important;
     }
 
-    /* MCQ Buttons (Level 8) */
     .mcq-opt-btn {
       border: 2px solid #cbd5e1;
       background: #f8fafc;
@@ -323,7 +307,6 @@
       background: #e0e7ff;
     }
 
-    /* Pre-Game Trial Status Modal Table */
     .pre-trial-table {
       width: 100%;
       border-collapse: collapse;
@@ -476,7 +459,6 @@
 
       <!-- Main Activity Sheet Card -->
       <div class="max-w-6xl mx-auto bg-white/95 rounded-2xl shadow-xl border-2 border-sky-200 overflow-hidden">
-        <!-- Level Title Header with Yellow Scrolling How-to-Play Box -->
         <div id="textbookHeader" class="textbook-header-l1 px-3 py-1.5 sm:px-4 sm:py-2 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2 flex-wrap flex-1 min-w-0">
             <span id="badgeActivityCode" class="badge-level px-2.5 py-0.5 text-sm sm:text-lg tracking-tight shrink-0">6.1</span>
@@ -514,12 +496,10 @@
 
         <!-- Playable Area -->
         <div class="p-2.5 sm:p-4">
-          <div id="rowsContainer" class="space-y-3"></div>
+          <div id="rowsContainer" class="space-y-2.5"></div>
 
-          <!-- Feedback Banner -->
           <div id="feedbackBanner" class="hidden mt-2.5 rounded-xl px-3 py-1.5 text-center font-bold text-xs sm:text-sm"></div>
 
-          <!-- Action Buttons -->
           <div class="mt-3 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
             <button
               type="button"
@@ -612,10 +592,13 @@
   </div>
 
   <script>
-    /* =====================================================================
-       0. GOOGLE APPS SCRIPT & AUDIO DRIVE INTEGRATION CONFIG
-       ===================================================================== */
-    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwo0wnLfG8Ri2Gce8yyUhjeNuiZ2SFVFp6xq6IWIH3T1FAlykaaLNT_MNbifaWKvKI89w/exec";
+
+
+
+
+
+
+const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwo0wnLfG8Ri2Gce8yyUhjeNuiZ2SFVFp6xq6IWIH3T1FAlykaaLNT_MNbifaWKvKI89w/exec";
     const AUDIO_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -632,9 +615,6 @@
       sessionId: urlParams.get("sessionId") || ("SES-" + Date.now())
     };
 
-    /* =====================================================================
-       0A. ZOOM & FULLSCREEN CONTROLS
-       ===================================================================== */
     let currentGameZoom = 1.0;
 
     function applyGameZoom() {
@@ -671,9 +651,6 @@
       }
     }
 
-    /* =====================================================================
-       0B. SHORT DATE FORMAT (DDMMMYY), TIME (HH:MM:SS) & USED TIME (hh:mm:ss)
-       ===================================================================== */
     const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
     function formatShortDateDDMMMYY(dateInput) {
@@ -705,9 +682,6 @@
       return s;
     }
 
-    /* =====================================================================
-       0C. PRE-GAME TRIAL STATUS MODAL
-       ===================================================================== */
     let preGameTrialHistory = {};
 
     function getAll24TrialKeys() {
@@ -806,9 +780,6 @@
       }
     }
 
-    /* =====================================================================
-       0D. TOP TABLE: TTS, STT & RED DRIVE RECORDING
-       ===================================================================== */
     let activePromptRecorder = null;
     let activePromptKey = null;
     let activePromptText = "";
@@ -988,7 +959,7 @@
         set.sentences.forEach((s, idx) => items.push({ key: `s${idx + 1}`, label: `Sentence ${idx + 1}`, speak: s.speakText }));
       } else if (currentLevel === 2) {
         const set = LEVEL2_SETS[currentSetIndex % LEVEL2_SETS.length];
-        set.forEach((r, idx) => items.push({ key: `cw${idx + 1}`, label: `${r.left} + ${r.right}`, speak: `${r.left} and ${r.right}` }));
+        set.forEach((r, idx) => items.push({ key: `s${idx + 1}`, label: `Sentence ${idx + 1}`, speak: r.speakText }));
       } else if (currentLevel === 3) {
         const set = LEVEL3_SETS[currentSetIndex % LEVEL3_SETS.length];
         set.forEach((r, idx) => items.push({ key: `pr${idx + 1}`, label: `Sentence ${idx + 1}`, speak: r.speakText }));
@@ -1045,9 +1016,6 @@
       }).join("");
     }
 
-    /* =====================================================================
-       0E. FULL-SCREEN SCREENSHOT CAPTURE
-       ===================================================================== */
     async function captureFullScreenScreenshotBase64() {
       try {
         if (typeof html2canvas !== "function") return "";
@@ -1064,21 +1032,18 @@
       }
     }
 
-    /* =====================================================================
-       1. BILINGUAL INSTRUCTIONS & TTS
-       ===================================================================== */
     let currentMedium = "EN";
 
     const I18N = {
       EN: {
         q1: "Read the passage and fill in the blanks.",
         how1: (t) => `How to Play (Trial ${t}/3): Drag or tap a word card into each blank in the travel diary and score 100% to auto-advance.`,
-        q2: "Join the two words to form a compound word.",
-        how2: (t) => `How to Play (Trial ${t}/3): Type or select the compound word formed by joining the two words. Score 100% to auto-advance.`,
+        q2: "Complete the blanks with the correct word.",
+        how2: (t) => `How to Play (Trial ${t}/3): Tap the correct word inside each bracket to fill the blank. Score 100% to auto-advance.`,
         q3: "Fill in the blanks with the correct preposition (in, on, under, near).",
         how3: (t) => `How to Play (Trial ${t}/3): Look at each picture clue and select the right preposition. Score 100% to auto-advance.`,
         q4: "Write the plural form of the given singular nouns.",
-        how4: (t) => `How to Play (Trial ${t}/3): Select or type the correct plural noun for each picture. Score 100% to auto-advance.`,
+        how4: (t) => `How to Play (Trial ${t}/3): Select the correct plural noun for each picture. Score 100% to auto-advance.`,
         q5: "Match the words with their opposites.",
         how5: (t) => `How to Play (Trial ${t}/3): Tap a word on the left and then tap its opposite on the right. Score 100% to auto-advance.`,
         q6: "Choose the correct action verb (tense) to complete each sentence.",
@@ -1091,8 +1056,8 @@
       TA: {
         q1: "பத்தியைப் படித்துக் கோடிட்ட இடங்களை நிரப்புக.",
         how1: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): சொல் அட்டையை இழுத்து அல்லது தொட்டுக் கோடிட்ட இடத்தில் வைத்து 100% மதிப்பெண்ணில் அடுத்த நிலைக்குச் செல்லவும்.`,
-        q2: "இரண்டு சொற்களையும் இணைத்துப் புதிய கூட்டுச்சொல் உருவாக்குக.",
-        how2: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): சரியான கூட்டுச்சொல்லைத் தேர்ந்தெடுக்கவும். 100% மதிப்பெண்ணில் தானாக அடுத்த முயற்சிக்குச் செல்லும்.`,
+        q2: "சரியான சொல்லைத் தேர்ந்தெடுத்துக் கோடிட்ட இடங்களை நிரப்புக.",
+        how2: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): அடைப்புக்குறிக்குள் உள்ள சரியான சொல்லைத் தொட்டு நிரப்பவும். 100% மதிப்பெண்ணில் தானாக அடுத்த முயற்சிக்குச் செல்லும்.`,
         q3: "சரியான முன்னிடைச்சொல்லைத் (in, on, under, near) தேர்ந்தெடுத்து நிரப்புக.",
         how3: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): படத்தைப் பார்த்துச் சரியான சொல்லைத் தேர்ந்தெடுக்கவும். 100% மதிப்பெண்ணில் அடுத்த நிலைக்குச் செல்லும்.`,
         q4: "ஒருமைச் சொற்களுக்கு ஏற்ற பன்மைச் சொற்களை எழுதுக.",
@@ -1132,9 +1097,6 @@
       renderCurrentLevel();
     }
 
-    /* =====================================================================
-       2. CUSTOM SVG ILLUSTRATIONS FOR LEVEL 6.1 (PRIYA'S TRAVEL DIARY)
-       ===================================================================== */
     function getClueSvg(clueType) {
       if (clueType === "crowd") {
         return `<svg viewBox="0 0 64 56" class="w-11 h-10">
@@ -1176,9 +1138,6 @@
       return "";
     }
 
-    /* =====================================================================
-       3. QUESTION SETS FOR LEVELS 6.1 TO 6.8 (E529)
-       ===================================================================== */
     const LEVEL1_SETS = [
       {
         title: "This is the travel diary of Priya’s visit to a car festival.",
@@ -1244,16 +1203,25 @@
 
     const LEVEL2_SETS = [
       [
-        { id: "cw1", icon: "☀️ + 🌻", left: "sun", right: "flower", options: ["sunflower", "sunlight", "sunshine"], ans: "sunflower" },
-        { id: "cw2", icon: "🌧️ + 🎀", left: "rain", right: "bow", options: ["raincoat", "rainbow", "raindrop"], ans: "rainbow" },
-        { id: "cw3", icon: "🦶 + ⚽", left: "foot", right: "ball", options: ["football", "footpath", "footprint"], ans: "football" },
-        { id: "cw4", icon: "🦋 + 🪰", left: "butter", right: "fly", options: ["butterfly", "buttermilk", "buttercup"], ans: "butterfly" }
+        { id: "b1", pre: "1. Kamal is a skilled", optA: "baker", optB: "archer", post: ". He shoots the arrow on the target correctly.", ans: "archer", speakText: "Kamal is a skilled archer. He shoots the arrow on the target correctly." },
+        { id: "b2", pre: "2. There is a big", optA: "crowd", optB: "child", post: "of people in the market. They have come to buy vegetables and fruits.", ans: "crowd", speakText: "There is a big crowd of people in the market. They have come to buy vegetables and fruits." },
+        { id: "b3", pre: "3. Varun is a sportsman. He spends a lot of his time to", optA: "shop", optB: "practise", post: "sports.", ans: "practise", speakText: "Varun is a sportsman. He spends a lot of his time to practise sports." },
+        { id: "b4", pre: "4. The parents", optA: "cheered", optB: "cried", post: "their son during the game.", ans: "cheered", speakText: "The parents cheered their son during the game." },
+        { id: "b5", pre: "5. The little bird lives in a", optA: "pit", optB: "hole", post: "in the tree.", ans: "hole", speakText: "The little bird lives in a hole in the tree." }
       ],
       [
-        { id: "cw1", icon: "🌙 + 💡", left: "moon", right: "light", options: ["moonlight", "moonwalk", "moonbeam"], ans: "moonlight" },
-        { id: "cw2", icon: "📚 + 🐛", left: "book", right: "worm", options: ["bookshelf", "bookmark", "bookworm"], ans: "bookworm" },
-        { id: "cw3", icon: "⭐ + 🐟", left: "star", right: "fish", options: ["starfish", "starlight", "stargaze"], ans: "starfish" },
-        { id: "cw4", icon: "🏫 + 🎒", left: "school", right: "bag", options: ["schoolbus", "schoolbag", "schoolyard"], ans: "schoolbag" }
+        { id: "b1", pre: "1. The parents", optA: "cheered", optB: "cried", post: "their son during the game.", ans: "cheered", speakText: "The parents cheered their son during the game." },
+        { id: "b2", pre: "2. The little bird lives in a", optA: "pit", optB: "hole", post: "in the tree.", ans: "hole", speakText: "The little bird lives in a hole in the tree." },
+        { id: "b3", pre: "3. Kamal is a skilled", optA: "baker", optB: "archer", post: ". He shoots the arrow on the target correctly.", ans: "archer", speakText: "Kamal is a skilled archer. He shoots the arrow on the target correctly." },
+        { id: "b4", pre: "4. Varun is a sportsman. He spends a lot of his time to", optA: "shop", optB: "practise", post: "sports.", ans: "practise", speakText: "Varun is a sportsman. He spends a lot of his time to practise sports." },
+        { id: "b5", pre: "5. There is a big", optA: "crowd", optB: "child", post: "of people in the market. They have come to buy vegetables and fruits.", ans: "crowd", speakText: "There is a big crowd of people in the market. They have come to buy vegetables and fruits." }
+      ],
+      [
+        { id: "b1", pre: "1. Varun is a sportsman. He spends a lot of his time to", optA: "shop", optB: "practise", post: "sports.", ans: "practise", speakText: "Varun is a sportsman. He spends a lot of his time to practise sports." },
+        { id: "b2", pre: "2. There is a big", optA: "crowd", optB: "child", post: "of people in the market. They have come to buy vegetables and fruits.", ans: "crowd", speakText: "There is a big crowd of people in the market. They have come to buy vegetables and fruits." },
+        { id: "b3", pre: "3. The little bird lives in a", optA: "pit", optB: "hole", post: "in the tree.", ans: "hole", speakText: "The little bird lives in a hole in the tree." },
+        { id: "b4", pre: "4. Kamal is a skilled", optA: "baker", optB: "archer", post: ". He shoots the arrow on the target correctly.", ans: "archer", speakText: "Kamal is a skilled archer. He shoots the arrow on the target correctly." },
+        { id: "b5", pre: "5. The parents", optA: "cheered", optB: "cried", post: "their son during the game.", ans: "cheered", speakText: "The parents cheered their son during the game." }
       ]
     ];
 
@@ -1301,20 +1269,6 @@
           { id: "R3", key: "small", word: "small" },
           { id: "R4", key: "sad", word: "sad" }
         ]
-      },
-      {
-        left: [
-          { id: "L1", key: "hot", word: "hot" },
-          { id: "L2", key: "fast", word: "fast" },
-          { id: "L3", key: "day", word: "day" },
-          { id: "L4", key: "open", word: "open" }
-        ],
-        right: [
-          { id: "R1", key: "night", word: "night" },
-          { id: "R2", key: "close", word: "close" },
-          { id: "R3", key: "cold", word: "cold" },
-          { id: "R4", key: "slow", word: "slow" }
-        ]
       }
     ];
 
@@ -1324,12 +1278,6 @@
         { id: "tn2", text: "The birds ______ in the sky every morning.", options: ["fly", "flew", "flying"], ans: "fly", speakText: "The birds fly in the sky every morning." },
         { id: "tn3", text: "We ______ a story tomorrow.", options: ["read", "will read", "reading"], ans: "will read", speakText: "We will read a story tomorrow." },
         { id: "tn4", text: "The old man ______ a walking stick.", options: ["hold", "held", "holding"], ans: "held", speakText: "The old man held a walking stick." }
-      ],
-      [
-        { id: "tn1", text: "Karthik ______ to school by bicycle daily.", options: ["goes", "went", "going"], ans: "goes", speakText: "Karthik goes to school by bicycle daily." },
-        { id: "tn2", text: "She ______ a sweet song last night.", options: ["sing", "sang", "singing"], ans: "sang", speakText: "She sang a sweet song last night." },
-        { id: "tn3", text: "They ______ cricket next Sunday.", options: ["played", "will play", "playing"], ans: "will play", speakText: "They will play cricket next Sunday." },
-        { id: "tn4", text: "The shopkeeper ______ oil in a gourd.", options: ["pours", "poured", "pouring"], ans: "poured", speakText: "The shopkeeper poured oil in a gourd." }
       ]
     ];
 
@@ -1339,12 +1287,6 @@
         { id: "cj2", text: "The gourd is light ______ it is very strong.", options: ["and", "but", "because"], ans: "but", speakText: "The gourd is light but it is very strong." },
         { id: "cj3", text: "The old man used a stick ______ he could not walk fast.", options: ["and", "but", "because"], ans: "because", speakText: "The old man used a stick because he could not walk fast." },
         { id: "cj4", text: "Arun studied well ______ scored full marks.", options: ["and", "but", "because"], ans: "and", speakText: "Arun studied well and scored full marks." }
-      ],
-      [
-        { id: "cj1", text: "Meena likes mangoes ______ bananas.", options: ["and", "but", "because"], ans: "and", speakText: "Meena likes mangoes and bananas." },
-        { id: "cj2", text: "He ran fast ______ missed the bus.", options: ["and", "but", "because"], ans: "but", speakText: "He ran fast but missed the bus." },
-        { id: "cj3", text: "We stayed indoors ______ it was raining.", options: ["and", "but", "because"], ans: "because", speakText: "We stayed indoors because it was raining." },
-        { id: "cj4", text: "The elephant is big ______ the ant is small.", options: ["and", "but", "because"], ans: "but", speakText: "The elephant is big but the ant is small." }
       ]
     ];
 
@@ -1354,18 +1296,13 @@
         { id: "q2", qEn: "2) What did the archer hold in his hands?", options: ["A walking stick", "A gourd", "A bow and an arrow", "A drum"], correctIdx: 2 },
         { id: "q3", qEn: "3) What shape is the gourd?", options: ["Square shaped", "Pear shaped", "Triangle shaped", "Star shaped"], correctIdx: 1 },
         { id: "q4", qEn: "4) Who held a walking stick?", options: ["An old man", "An archer", "A shopkeeper", "A child"], correctIdx: 0 }
-      ],
-      [
-        { id: "q1", qEn: "1) What was the man selling in the shop?", options: ["Milk", "Oil", "Honey", "Water"], correctIdx: 1 },
-        { id: "q2", qEn: "2) Where did the man pour the oil?", options: ["Into a cup", "Into a gourd", "Into a bag", "Into a plate"], correctIdx: 1 },
-        { id: "q3", qEn: "3) Which word means 'a large number of people'?", options: ["Crowd", "Gourd", "Archer", "Diary"], correctIdx: 0 },
-        { id: "q4", qEn: "4) Choose the correct compound word:", options: ["walkstick", "walking stick", "stickwalk", "walkings"], correctIdx: 1 }
       ]
-    ];
+    ];    
 
-    /* =====================================================================
-       4. STATE MANAGEMENT & TIMER
-       ===================================================================== */
+
+
+
+
     const TOTAL_LEVELS = 8;
     const TRIALS_PER_LEVEL = 3;
     let currentLevel = parseInt(urlParams.get("level"), 10) || 1;
@@ -1373,7 +1310,7 @@
     let currentTrial = parseInt(urlParams.get("trialId"), 10) || 1;
     if (currentTrial < 1 || currentTrial > TRIALS_PER_LEVEL) currentTrial = 1;
 
-    let currentSetIndex = 0;
+    let currentSetIndex = currentTrial - 1;
     let totalGameScore = 0;
     let totalGameMaxScore = 0;
     let levelStartTime = null;
@@ -1431,9 +1368,6 @@
       } catch (e) {}
     }
 
-    /* =====================================================================
-       5. LEVEL RENDERERS (6.1 TO 6.8)
-       ===================================================================== */
     function updateHeaderAndBadges() {
       const t = I18N[currentMedium];
       const headerEl = document.getElementById("textbookHeader");
@@ -1485,7 +1419,18 @@
       else if (currentLevel === 8) renderLevel8();
     }
 
-    /* ----- LEVEL 6.1: PRIYA'S TRAVEL DIARY (MATCHES ATTACHED IMAGE) ----- */
+    function assignWordToBlank(wordId, slotId) {
+      if (!wordId || !slotId) return;
+      Object.keys(l1Placements).forEach((existingSlot) => {
+        if (l1Placements[existingSlot] === wordId && existingSlot !== slotId) {
+          delete l1Placements[existingSlot];
+        }
+      });
+      l1Placements[slotId] = wordId;
+      l1SelectedWordId = null;
+      renderLevel1();
+    }
+
     function renderLevel1() {
       const set = LEVEL1_SETS[currentSetIndex % LEVEL1_SETS.length];
       const rowsContainer = document.getElementById("rowsContainer");
@@ -1494,7 +1439,7 @@
       const usedIds = new Set(Object.values(l1Placements));
 
       const card = document.createElement("div");
-      card.className = "bg-amber-50/70 border-2 border-rose-300 rounded-2xl p-3 sm:p-4 space-y-3 shadow-inner";
+      card.className = "bg-amber-50/70 border-2 border-rose-300 rounded-2xl p-3 sm:p-4 space-y-2.5 shadow-inner";
 
       const wordBankHTML = set.wordBank.map(w => {
         const isUsed = usedIds.has(w.id);
@@ -1516,7 +1461,7 @@
         const placedId = l1Placements[s.id];
         const placedWord = placedId ? set.wordBank.find(w => w.id === placedId) : null;
         return `
-          <div class="bg-white/90 border border-slate-200 rounded-xl px-3 py-2 text-sm sm:text-base font-bold text-slate-900 leading-relaxed flex flex-wrap items-center gap-1">
+          <div class="bg-white/95 border border-slate-200 rounded-xl px-3 py-1.5 text-sm sm:text-base font-bold text-slate-900 leading-relaxed flex flex-wrap items-center gap-1">
             <span>${s.pre}</span>
             <span
               id="l1-slot-${s.id}"
@@ -1538,10 +1483,10 @@
         <div class="font-extrabold text-sm sm:text-base text-slate-900">
           ${set.title}
         </div>
-        <div class="flex flex-wrap items-center gap-2 bg-white p-2.5 rounded-xl border border-rose-200">
+        <div class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-xl border border-rose-200">
           ${wordBankHTML}
         </div>
-        <div class="space-y-2">
+        <div class="space-y-1.5">
           ${sentencesHTML}
         </div>
       `;
@@ -1555,57 +1500,70 @@
 
     function handleL1Drop(e, slotId) {
       e.preventDefault();
+      const slotEl = document.getElementById(`l1-slot-${slotId}`);
+      if (slotEl) slotEl.classList.remove("drag-over");
       const wordId = e.dataTransfer.getData("text/plain");
-      if (!wordId) return;
-      l1Placements[slotId] = wordId;
-      l1SelectedWordId = null;
-      renderLevel1();
+      assignWordToBlank(wordId, slotId);
     }
 
     function handleL1SlotTap(slotId) {
       if (l1SelectedWordId) {
-        l1Placements[slotId] = l1SelectedWordId;
-        l1SelectedWordId = null;
-        renderLevel1();
+        assignWordToBlank(l1SelectedWordId, slotId);
       } else if (l1Placements[slotId]) {
         delete l1Placements[slotId];
         renderLevel1();
       }
     }
 
-    /* ----- LEVEL 6.2: COMPOUND WORDS ----- */
     function renderLevel2() {
       const set = LEVEL2_SETS[currentSetIndex % LEVEL2_SETS.length];
       const rowsContainer = document.getElementById("rowsContainer");
       rowsContainer.innerHTML = "";
 
-      const grid = document.createElement("div");
-      grid.className = "grid grid-cols-1 md:grid-cols-2 gap-2.5";
+      const box = document.createElement("div");
+      box.className = "bg-sky-50/70 border-2 border-sky-400 rounded-2xl p-3 sm:p-4 space-y-2 shadow-inner";
 
       set.forEach(item => {
-        const val = l2Answers[item.id] || "";
-        const card = document.createElement("div");
-        card.id = `l2-card-${item.id}`;
-        card.className = "row-card-status bg-white border-2 border-teal-200 rounded-xl p-3 flex items-center justify-between gap-2 shadow-sm";
-        card.innerHTML = `
-          <div class="flex items-center gap-2 font-extrabold text-sm sm:text-base text-slate-900">
-            <span class="text-xl">${item.icon}</span>
-            <span class="px-2.5 py-0.5 rounded-lg bg-teal-50 border border-teal-300">${item.left}</span>
-            <span>+</span>
-            <span class="px-2.5 py-0.5 rounded-lg bg-teal-50 border border-teal-300">${item.right}</span>
-            <span>=</span>
-          </div>
-          <select onchange="l2Answers['${item.id}']=this.value" class="eng-select text-sm">
-            <option value="">Choose word</option>
-            ${item.options.map(opt => `<option value="${opt}" ${val === opt ? 'selected' : ''}>${opt}</option>`).join("")}
-          </select>
+        const chosen = l2Answers[item.id] || "";
+        const row = document.createElement("div");
+        row.id = `l2-card-${item.id}`;
+        row.className = "row-card-status bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm sm:text-base font-bold text-slate-900 leading-relaxed flex flex-wrap items-center gap-1.5 shadow-sm";
+
+        const btnAClass = chosen === item.optA
+          ? "bg-pink-600 text-white border-pink-700 shadow-sm"
+          : "bg-pink-50 hover:bg-pink-100 text-pink-700 border-pink-300";
+        const btnBClass = chosen === item.optB
+          ? "bg-pink-600 text-white border-pink-700 shadow-sm"
+          : "bg-pink-50 hover:bg-pink-100 text-pink-700 border-pink-300";
+
+        row.innerHTML = `
+          <span>${item.pre}</span>
+          <span class="inline-flex items-center justify-center min-w-[110px] px-2.5 py-0.5 border-b-2 border-slate-900 rounded-t-md font-extrabold ${chosen ? 'bg-sky-100 text-sky-900' : 'bg-slate-100 text-slate-400'}">
+            ${chosen || "________"}
+          </span>
+          <span class="inline-flex items-center gap-1 bg-slate-50 border border-slate-300 rounded-full px-2 py-0.5 text-xs sm:text-sm">
+            <span>(</span>
+            <button
+              type="button"
+              onclick="l2Answers['${item.id}']='${item.optA}'; renderLevel2();"
+              class="px-2 py-0.2 rounded-full border font-extrabold transition cursor-pointer ${btnAClass}"
+            >${item.optA}</button>
+            <span class="text-slate-500">/</span>
+            <button
+              type="button"
+              onclick="l2Answers['${item.id}']='${item.optB}'; renderLevel2();"
+              class="px-2 py-0.2 rounded-full border font-extrabold transition cursor-pointer ${btnBClass}"
+            >${item.optB}</button>
+            <span>)</span>
+          </span>
+          <span>${item.post}</span>
         `;
-        grid.appendChild(card);
+        box.appendChild(row);
       });
-      rowsContainer.appendChild(grid);
+
+      rowsContainer.appendChild(box);
     }
 
-    /* ----- LEVEL 6.3: PREPOSITIONS ----- */
     function renderLevel3() {
       const set = LEVEL3_SETS[currentSetIndex % LEVEL3_SETS.length];
       const rowsContainer = document.getElementById("rowsContainer");
@@ -1637,7 +1595,6 @@
       rowsContainer.appendChild(grid);
     }
 
-    /* ----- LEVEL 6.4: SINGULAR & PLURAL ----- */
     function renderLevel4() {
       const set = LEVEL4_SETS[currentSetIndex % LEVEL4_SETS.length];
       const rowsContainer = document.getElementById("rowsContainer");
@@ -1666,7 +1623,6 @@
       rowsContainer.appendChild(grid);
     }
 
-    /* ----- LEVEL 6.5: OPPOSITES MATCHING ----- */
     function renderLevel5() {
       const set = LEVEL5_SETS[currentSetIndex % LEVEL5_SETS.length];
       const rowsContainer = document.getElementById("rowsContainer");
@@ -1710,7 +1666,6 @@
       rowsContainer.appendChild(grid);
     }
 
-    /* ----- LEVEL 6.6: ACTION VERBS / TENSES ----- */
     function renderLevel6() {
       const set = LEVEL6_SETS[currentSetIndex % LEVEL6_SETS.length];
       const rowsContainer = document.getElementById("rowsContainer");
@@ -1732,7 +1687,6 @@
       });
     }
 
-    /* ----- LEVEL 6.7: CONJUNCTIONS ----- */
     function renderLevel7() {
       const set = LEVEL7_SETS[currentSetIndex % LEVEL7_SETS.length];
       const rowsContainer = document.getElementById("rowsContainer");
@@ -1754,7 +1708,6 @@
       });
     }
 
-    /* ----- LEVEL 6.8: COMPREHENSION MCQs ----- */
     function renderLevel8() {
       const set = LEVEL8_SETS[currentSetIndex % LEVEL8_SETS.length];
       const rowsContainer = document.getElementById("rowsContainer");
@@ -1787,9 +1740,6 @@
       rowsContainer.appendChild(grid);
     }
 
-    /* =====================================================================
-       6. EVALUATION (100% GATE) & AUTO-ADVANCE WITHOUT POP-UPS
-       ===================================================================== */
     function clearCurrentSlots() {
       if (currentLevel === 1) { l1Placements = {}; l1SelectedWordId = null; }
       else if (currentLevel === 2) { l2Answers = {}; }
@@ -1812,7 +1762,8 @@
         set.sentences.forEach(s => {
           const placed = set.wordBank.find(w => w.id === l1Placements[s.id]);
           const slotEl = document.getElementById(`l1-slot-${s.id}`);
-          if (placed && placed.text === s.ans) {
+          const isMatch = placed && String(placed.text || "").trim().toLowerCase() === String(s.ans || "").trim().toLowerCase();
+          if (isMatch) {
             score++;
             if (slotEl) slotEl.classList.add("correct");
           } else if (slotEl) {
@@ -2044,9 +1995,6 @@
       startLevelTimer();
     }
 
-    /* =====================================================================
-       7. LEVEL SKIP PASSWORD ("DURAI")
-       ===================================================================== */
     function openSkipLevelModal() {
       const modal = document.getElementById("skipLevelModal");
       const inp = document.getElementById("skipPasswordInput");
@@ -2088,9 +2036,6 @@
       }
     }
 
-    /* =====================================================================
-       8. BOOTSTRAP ON PAGE LOAD
-       ===================================================================== */
     window.addEventListener("DOMContentLoaded", () => {
       renderCurrentLevel();
       loadPreGameTrialStatus();
@@ -2101,3 +2046,5 @@
 
 
 
+
+    
