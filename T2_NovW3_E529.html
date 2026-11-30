@@ -1,0 +1,2103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>English Term-2 (6.1 to 6.8) — T2_NovW3_E529</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap');
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #fef9c3 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    #fullGameCaptureRoot {
+      width: 100%;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #fef9c3 100%);
+    }
+
+    #gameZoomStage {
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    /* Level-specific Textbook Header Themes */
+    .textbook-header-l1 { background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%); border-bottom: 4px solid #0369a1; }
+    .textbook-header-l2 { background: linear-gradient(90deg, #0d9488 0%, #14b8a6 55%, #2dd4bf 100%); border-bottom: 4px solid #0f766e; }
+    .textbook-header-l3 { background: linear-gradient(90deg, #7c3aed 0%, #8b5cf6 55%, #a78bfa 100%); border-bottom: 4px solid #5b21b6; }
+    .textbook-header-l4 { background: linear-gradient(90deg, #d97706 0%, #f59e0b 55%, #fbbf24 100%); border-bottom: 4px solid #b45309; }
+    .textbook-header-l5 { background: linear-gradient(90deg, #db2777 0%, #ec4899 55%, #f472b6 100%); border-bottom: 4px solid #9d174d; }
+    .textbook-header-l6 { background: linear-gradient(90deg, #059669 0%, #10b981 55%, #34d399 100%); border-bottom: 4px solid #047857; }
+    .textbook-header-l7 { background: linear-gradient(90deg, #ea580c 0%, #f97316 55%, #fb923c 100%); border-bottom: 4px solid #c2410c; }
+    .textbook-header-l8 { background: linear-gradient(90deg, #4f46e5 0%, #6366f1 55%, #818cf8 100%); border-bottom: 4px solid #3730a3; }
+
+    .badge-level {
+      background: #fef08a;
+      color: #0f172a;
+      border: 2.5px solid #0f172a;
+      box-shadow: 2px 2px 0px #0f172a;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    /* Yellow Scrolling How-to-Play Marquee */
+    .how-to-play-marquee {
+      flex: 1 1 260px;
+      min-width: 190px;
+      max-width: 560px;
+      background: #fef08a;
+      color: #0f172a;
+      border: 2px solid #0f172a;
+      border-radius: 999px;
+      padding: 2px 10px;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+    }
+    .how-to-play-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: howToPlayScroll 18s linear infinite;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .how-to-play-marquee:hover .how-to-play-track {
+      animation-play-state: paused;
+    }
+    @keyframes howToPlayScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Compact Top Audio Control Table */
+    .audio-ctrl-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.68rem;
+      line-height: 1.1;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+    .audio-ctrl-table th,
+    .audio-ctrl-table td {
+      border: 1px solid #cbd5e1;
+      padding: 1px 5px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .audio-ctrl-table thead th {
+      background: #0f172a;
+      color: #fef08a;
+      font-weight: 800;
+      font-size: 0.66rem;
+      padding: 2px 5px;
+    }
+    .tts-btn {
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      padding: 1px 7px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      line-height: 1.15;
+      cursor: pointer;
+    }
+    .tts-btn:hover { background: #0369a1; }
+
+    .stt-btn {
+      background: #7c3aed;
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      padding: 1px 7px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      line-height: 1.15;
+      cursor: pointer;
+    }
+    .stt-btn:hover { background: #6d28d9; }
+    .stt-btn.listening {
+      background: #e11d48;
+      animation: pulseRec 1s infinite;
+    }
+
+    .rec-tts-btn {
+      background: #dc2626;
+      color: #ffffff;
+      border: 1px solid #991b1b;
+      border-radius: 5px;
+      padding: 1px 8px;
+      font-size: 0.66rem;
+      font-weight: 900;
+      line-height: 1.15;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .rec-tts-btn:hover { background: #b91c1c; }
+    .rec-tts-btn.recording, .rec-tts-btn.saved {
+      background: #991b1b;
+      color: #fef08a;
+      border-color: #7f1d1d;
+    }
+    @keyframes pulseRec {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* Word Bank Pills & Inline Passage Blanks (Level 6.1) */
+    .word-pill-card {
+      background: #ffffff;
+      border: 2px solid #b91c1c;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-weight: 800;
+      color: #0f172a;
+      box-shadow: 0 2px 0 #991b1b;
+      cursor: grab;
+      user-select: none;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .word-pill-card.distractor-pill {
+      border-color: #64748b;
+      box-shadow: 0 2px 0 #475569;
+    }
+    .word-pill-card:hover {
+      transform: translateY(-1px);
+      background: #fef2f2;
+    }
+    .word-pill-card.selected {
+      background: #fef08a;
+      border-color: #0f172a;
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.5);
+    }
+    .word-pill-card.used {
+      opacity: 0.3;
+      pointer-events: none;
+      filter: grayscale(0.7);
+    }
+
+    .blank-slot-inline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 135px;
+      height: 30px;
+      padding: 0 10px;
+      margin: 0 4px;
+      border-bottom: 2.5px solid #0f172a;
+      background: #fdf2f8;
+      border-radius: 8px 8px 2px 2px;
+      font-weight: 800;
+      color: #be185d;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: all 0.15s ease;
+    }
+    .blank-slot-inline.drag-over {
+      background: #fce7f3;
+      transform: scale(1.04);
+    }
+    .blank-slot-inline.filled {
+      background: #e0f2fe;
+      color: #0369a1;
+      border-bottom-color: #0284c7;
+    }
+    .blank-slot-inline.correct {
+      background: #dcfce7 !important;
+      color: #15803d !important;
+      border-bottom-color: #16a34a !important;
+    }
+    .blank-slot-inline.incorrect {
+      background: #fee2e2 !important;
+      color: #b91c1c !important;
+      border-bottom-color: #dc2626 !important;
+    }
+
+    .picture-clue-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 48px;
+      border: 2px solid #b91c1c;
+      border-radius: 12px;
+      background: #ffffff;
+      vertical-align: middle;
+      margin: 0 5px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+
+    /* Generic Inputs & Selects for Levels 2–8 */
+    .eng-select {
+      border: 2px solid #0284c7;
+      border-radius: 9px;
+      background: #f0f9ff;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 4px 10px;
+      outline: none;
+      cursor: pointer;
+    }
+    .eng-input {
+      border: 2px solid #64748b;
+      border-radius: 9px;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 4px 10px;
+      outline: none;
+    }
+    .eng-input:focus, .eng-select:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.25);
+    }
+
+    .row-card-status.correct {
+      border-color: #16a34a !important;
+      background: #f0fdf4 !important;
+    }
+    .row-card-status.incorrect {
+      border-color: #dc2626 !important;
+      background: #fef2f2 !important;
+    }
+
+    /* Match Nodes (Level 5) */
+    .match-node {
+      border: 2.5px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .match-node.selected {
+      border-color: #2563eb;
+      background: #eff6ff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+    }
+    .match-node.linked {
+      border-color: #0ea5e9;
+      background: #f0f9ff;
+    }
+    .match-node.correct {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+    }
+    .match-node.incorrect {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+    }
+
+    /* MCQ Buttons (Level 8) */
+    .mcq-opt-btn {
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 9px;
+      padding: 5px 10px;
+      text-align: left;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .mcq-opt-btn.selected {
+      border-color: #4f46e5;
+      background: #e0e7ff;
+    }
+
+    /* Pre-Game Trial Status Modal Table */
+    .pre-trial-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.7rem;
+    }
+    .pre-trial-table th,
+    .pre-trial-table td {
+      border: 1px solid #cbd5e1;
+      padding: 3px 5px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .pre-trial-table th {
+      background: #0f172a;
+      color: #f8fafc;
+      font-weight: 800;
+    }
+    .pre-trial-label-col {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 800;
+      text-align: left !important;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="p-1.5 sm:p-2.5">
+  <div id="fullGameCaptureRoot" class="rounded-2xl">
+    <div id="gameZoomStage">
+
+      <!-- Pre-Game Trial Status Modal -->
+      <div id="preGameTrialStatusModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 z-50">
+        <div class="bg-white rounded-2xl max-w-5xl w-full p-4 sm:p-5 shadow-2xl border-2 border-sky-500 animate-pop max-h-[92vh] flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5 mb-3">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-xs font-extrabold">PRE-GAME TRIAL STATUS</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">
+                Student Code: <span id="preModalShortCode" class="font-mono text-indigo-700">5B15</span> • Game: <span id="preModalGameCode" class="font-mono text-emerald-700">T2_NovW3_E529</span>
+              </h2>
+            </div>
+            <button
+              type="button"
+              onclick="dismissPreGameTrialStatus()"
+              class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow cursor-pointer"
+            >
+              Start Game &amp; Fullscreen ▶
+            </button>
+          </div>
+
+          <p class="text-xs text-slate-600 font-semibold mb-2">
+            Trial submission history from <span class="font-mono font-bold">L1-T1</span> to <span class="font-mono font-bold">L8-T3</span> and <span class="font-mono font-bold">upto L8-T3</span> (Date in <span class="font-mono">DDMMMYY</span>, Time in <span class="font-mono">HH:MM:SS</span>, Used Time in <span class="font-mono">hh:mm:ss</span>):
+          </p>
+
+          <div class="overflow-auto flex-1 rounded-xl border border-slate-300 mb-3">
+            <table class="pre-trial-table">
+              <thead id="preGameStatusModalHead"></thead>
+              <tbody id="preGameStatusModalBody"></tbody>
+            </table>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <a href="index.html" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs sm:text-sm">
+              ← Back to Home
+            </a>
+            <button
+              type="button"
+              onclick="dismissPreGameTrialStatus()"
+              class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow cursor-pointer"
+            >
+              Continue to Game ▶
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Navigation & Trial Bar -->
+      <div class="max-w-6xl mx-auto mb-1.5 flex flex-wrap items-center justify-between gap-1.5 bg-slate-900 text-white px-2.5 py-1.5 rounded-xl shadow">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <a href="index.html" class="text-xs bg-slate-800 hover:bg-slate-700 px-2 py-0.5 rounded-lg font-bold text-sky-300 transition">
+            ← Home
+          </a>
+          <button
+            type="button"
+            onclick="openPreGameTrialStatus()"
+            class="text-xs bg-amber-400 hover:bg-amber-300 text-slate-950 px-2 py-0.5 rounded-lg font-extrabold transition cursor-pointer"
+          >
+            📋 Trial Status
+          </button>
+          <span id="studentInfoBadge" class="text-xs font-bold text-amber-300 bg-slate-800 px-2 py-0.5 rounded-lg"></span>
+          <span id="levelDisplay" class="text-xs font-extrabold text-emerald-300 bg-slate-800 px-2 py-0.5 rounded-lg">Level1-E529-6.1</span>
+          <span id="trialBadge" class="text-xs font-extrabold text-sky-300 bg-slate-800 px-2 py-0.5 rounded-lg">Trial 1/3</span>
+
+          <div class="inline-flex rounded-lg overflow-hidden border border-slate-600 text-[11px] font-extrabold">
+            <button type="button" id="langEnBtn" onclick="setMedium('EN')" class="bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer">EN</button>
+            <button type="button" id="langTaBtn" onclick="setMedium('TA')" class="bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer">தமிழ்</button>
+          </div>
+
+          <div class="inline-flex items-center gap-1 bg-slate-800 border border-slate-700 rounded-lg px-1.5 py-0.5 text-[11px] font-extrabold">
+            <button type="button" onclick="adjustGameZoom(-0.1)" title="Zoom Out" class="px-1.5 rounded bg-slate-700 hover:bg-slate-600 text-white cursor-pointer">A-</button>
+            <span id="zoomLevelLabel" class="font-mono text-amber-300 px-1">100%</span>
+            <button type="button" onclick="adjustGameZoom(0.1)" title="Zoom In" class="px-1.5 rounded bg-slate-700 hover:bg-slate-600 text-white cursor-pointer">A+</button>
+            <button type="button" onclick="resetGameZoom()" title="Reset Zoom" class="px-1.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 cursor-pointer">1:1</button>
+            <button type="button" onclick="toggleGameFullscreen()" title="Fullscreen" class="px-1.5 rounded bg-sky-700 hover:bg-sky-600 text-white cursor-pointer">⛶</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button
+            type="button"
+            id="trial2Btn"
+            onclick="startTrial(2)"
+            class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+          >
+            Trial 2
+          </button>
+          <button
+            type="button"
+            id="trial3Btn"
+            onclick="startTrial(3)"
+            class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-purple-500 hover:bg-purple-400 text-white disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+          >
+            Trial 3
+          </button>
+          <span id="timerDisplay" class="text-xs font-mono font-bold bg-slate-800 px-2 py-0.5 rounded-lg text-cyan-300">00:00:00</span>
+          <span id="scoreCounter" class="text-xs font-extrabold bg-emerald-600 text-white px-2.5 py-0.5 rounded-lg">Score: 0/36</span>
+          <button
+            type="button"
+            id="skipLevelLockBtn"
+            onclick="openSkipLevelModal()"
+            title="Skip Level (Password Required)"
+            aria-label="Skip Level"
+            class="w-6 h-6 rounded-md flex items-center justify-center text-slate-500 hover:text-slate-200 hover:bg-slate-800/70 opacity-35 hover:opacity-90 transition cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Activity Sheet Card -->
+      <div class="max-w-6xl mx-auto bg-white/95 rounded-2xl shadow-xl border-2 border-sky-200 overflow-hidden">
+        <!-- Level Title Header with Yellow Scrolling How-to-Play Box -->
+        <div id="textbookHeader" class="textbook-header-l1 px-3 py-1.5 sm:px-4 sm:py-2 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap flex-1 min-w-0">
+            <span id="badgeActivityCode" class="badge-level px-2.5 py-0.5 text-sm sm:text-lg tracking-tight shrink-0">6.1</span>
+            <h1 id="mainQuestionTitle" class="text-sm sm:text-lg font-bold text-white drop-shadow-sm">
+              Read the passage and fill in the blanks.
+            </h1>
+            <div id="howToPlayMarquee" class="how-to-play-marquee" title="How to Play">
+              <div id="howToPlayScrollingText" class="how-to-play-track">
+                How to Play: Drag or tap a word card into each blank in the travel diary and score 100% to auto-advance.
+              </div>
+            </div>
+          </div>
+          <span id="conversionHintBadge" class="text-[11px] sm:text-xs font-extrabold bg-white/90 text-slate-800 px-2.5 py-0.5 rounded-full shadow-sm shrink-0">
+            Std-5 English • Term-2 (Nov W3)
+          </span>
+        </div>
+
+        <!-- Compact Top Table: TTS, STT & Red Record Button per Item -->
+        <div class="px-2 py-0.5 bg-slate-50 border-b border-slate-200">
+          <div class="overflow-x-auto">
+            <table class="audio-ctrl-table">
+              <thead>
+                <tr>
+                  <th class="text-left w-44">Item</th>
+                  <th class="w-14">Listen</th>
+                  <th class="w-14">Speak</th>
+                  <th class="w-16">Record</th>
+                  <th class="text-left">Voice / STT Status</th>
+                </tr>
+              </thead>
+              <tbody id="topAudioControlTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Playable Area -->
+        <div class="p-2.5 sm:p-4">
+          <div id="rowsContainer" class="space-y-3"></div>
+
+          <!-- Feedback Banner -->
+          <div id="feedbackBanner" class="hidden mt-2.5 rounded-xl px-3 py-1.5 text-center font-bold text-xs sm:text-sm"></div>
+
+          <!-- Action Buttons -->
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
+            <button
+              type="button"
+              onclick="clearCurrentSlots()"
+              class="px-3.5 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xs sm:text-sm transition cursor-pointer"
+            >
+              ↺ Clear
+            </button>
+            <button
+              type="button"
+              id="checkBtn"
+              onclick="checkAnswers()"
+              class="px-6 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition cursor-pointer"
+            >
+              ✓ Check &amp; Auto-Advance
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Skip Level Password Modal -->
+  <div id="skipLevelModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl border-2 border-indigo-300 animate-pop">
+      <div class="w-14 h-14 mx-auto bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center mb-3 shadow-inner">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+      <h2 class="text-xl font-extrabold text-slate-900 mb-1">Skip to Next Level</h2>
+      <p class="text-slate-600 text-xs sm:text-sm mb-3">
+        Enter password to jump directly to the next level:
+      </p>
+      <input
+        type="password"
+        id="skipPasswordInput"
+        placeholder="Enter password"
+        autocomplete="off"
+        onkeydown="if(event.key==='Enter') verifyAndSkipLevel()"
+        class="w-full px-3.5 py-2.5 text-center font-bold tracking-widest border-2 border-slate-300 focus:border-indigo-500 rounded-xl outline-none text-slate-800 mb-2"
+      />
+      <p id="skipErrorMsg" class="text-xs font-bold text-rose-600 hidden mb-2">
+        Incorrect password. Please try again.
+      </p>
+      <div class="flex gap-2.5 mt-3">
+        <button
+          onclick="closeSkipLevelModal()"
+          class="flex-1 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition cursor-pointer"
+        >
+          Cancel
+        </button>
+        <button
+          onclick="verifyAndSkipLevel()"
+          class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition cursor-pointer"
+        >
+          Skip Level
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final All-8-Levels Completion Banner -->
+  <div id="allCompleteModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 text-center shadow-2xl border-4 border-amber-400 animate-pop">
+      <div class="w-16 h-16 mx-auto bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mb-3 shadow-inner text-3xl">
+        🏆
+      </div>
+      <h2 class="text-2xl font-extrabold text-slate-900 mb-1">All 8 Levels Completed!</h2>
+      <p class="text-slate-600 text-sm mb-3">
+        Congratulations! You completed English 6.1 through 6.8 (E529) with 100% on every trial.
+      </p>
+      <div id="finalStatsBox" class="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4 text-xs sm:text-sm font-bold text-slate-800 space-y-1"></div>
+      <div class="flex flex-wrap gap-2 justify-center">
+        <a
+          href="index.html"
+          class="px-5 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white font-bold text-sm shadow transition"
+        >
+          ← Back to Home
+        </a>
+        <button
+          onclick="restartAllLevels()"
+          class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow transition cursor-pointer"
+        >
+          Play Again from Level 1
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       0. GOOGLE APPS SCRIPT & AUDIO DRIVE INTEGRATION CONFIG
+       ===================================================================== */
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwo0wnLfG8Ri2Gce8yyUhjeNuiZ2SFVFp6xq6IWIH3T1FAlykaaLNT_MNbifaWKvKI89w/exec";
+    const AUDIO_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const shortCodeParam = (urlParams.get("shortCode") || urlParams.get("studentId") || localStorage.getItem("amelur_t2_active_short_code") || "5B15").trim().toUpperCase().slice(0, 4);
+    const LMS_CONTEXT = {
+      gameCode: "E529",
+      displayGameCode: "T2_NovW3_E529",
+      shortCode: shortCodeParam,
+      studentId: shortCodeParam,
+      dbStuId: urlParams.get("dbStuId") || shortCodeParam,
+      studentName: urlParams.get("name") || "Student",
+      school: urlParams.get("school") || "PUPS Anjalam Melur",
+      whatsapp: urlParams.get("whatsapp") || "",
+      sessionId: urlParams.get("sessionId") || ("SES-" + Date.now())
+    };
+
+    /* =====================================================================
+       0A. ZOOM & FULLSCREEN CONTROLS
+       ===================================================================== */
+    let currentGameZoom = 1.0;
+
+    function applyGameZoom() {
+      const stage = document.getElementById("gameZoomStage");
+      const label = document.getElementById("zoomLevelLabel");
+      if (stage) {
+        stage.style.transform = currentGameZoom === 1 ? "" : `scale(${currentGameZoom})`;
+        stage.style.width = currentGameZoom > 1 ? `${(100 / currentGameZoom).toFixed(2)}%` : "100%";
+        stage.style.margin = currentGameZoom > 1 ? "0 auto" : "";
+      }
+      if (label) {
+        label.textContent = `${Math.round(currentGameZoom * 100)}%`;
+      }
+    }
+
+    function adjustGameZoom(delta) {
+      currentGameZoom = Math.max(0.7, Math.min(1.4, Number((currentGameZoom + delta).toFixed(2))));
+      applyGameZoom();
+    }
+
+    function resetGameZoom() {
+      currentGameZoom = 1.0;
+      applyGameZoom();
+    }
+
+    function toggleGameFullscreen() {
+      const root = document.getElementById("fullGameCaptureRoot") || document.documentElement;
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        const req = root.requestFullscreen || root.webkitRequestFullscreen || document.documentElement.requestFullscreen;
+        if (req) req.call(root).catch(() => {});
+      } else {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) exit.call(root).catch(() => {});
+      }
+    }
+
+    /* =====================================================================
+       0B. SHORT DATE FORMAT (DDMMMYY), TIME (HH:MM:SS) & USED TIME (hh:mm:ss)
+       ===================================================================== */
+    const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+
+    function formatShortDateDDMMMYY(dateInput) {
+      if (typeof dateInput === "string") {
+        const clean = dateInput.replace(/^'/, "").trim();
+        if (/^\d{2}[A-Z]{3}\d{2}$/i.test(clean)) return clean.toUpperCase();
+      }
+      const d = (dateInput instanceof Date && !isNaN(dateInput.getTime())) ? dateInput : new Date(dateInput);
+      if (isNaN(d.getTime())) return String(dateInput || "").replace(/^'/, "").trim().toUpperCase();
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mmm = MONTHS_SHORT[d.getMonth()] || "JAN";
+      const yy = String(d.getFullYear()).slice(-2);
+      return `${dd}${mmm}${yy}`;
+    }
+
+    function formatHMSOnly(raw) {
+      if (!raw) return "";
+      if (raw instanceof Date && !isNaN(raw.getTime())) {
+        const hh = String(raw.getHours()).padStart(2, "0");
+        const mm = String(raw.getMinutes()).padStart(2, "0");
+        const ss = String(raw.getSeconds()).padStart(2, "0");
+        return `${hh}:${mm}:${ss}`;
+      }
+      const s = String(raw).replace(/^'/, "").trim();
+      const exact = s.match(/^(\d{1,2}):(\d{2}):(\d{2})$/);
+      if (exact) return `${exact[1].padStart(2, "0")}:${exact[2]}:${exact[3]}`;
+      const match = s.match(/(\d{2}:\d{2}:\d{2})/);
+      if (match) return match[1];
+      return s;
+    }
+
+    /* =====================================================================
+       0C. PRE-GAME TRIAL STATUS MODAL
+       ===================================================================== */
+    let preGameTrialHistory = {};
+
+    function getAll24TrialKeys() {
+      const keys = [];
+      for (let lvl = 1; lvl <= 8; lvl++) {
+        for (let t = 1; t <= 3; t++) {
+          keys.push(`L${lvl}-T${t}`);
+        }
+      }
+      keys.push("upto L8-T3");
+      return keys;
+    }
+
+    function renderPreGameTrialStatusModal() {
+      const code = LMS_CONTEXT.shortCode || "5B15";
+      const codeSpan = document.getElementById("preModalShortCode");
+      const gameSpan = document.getElementById("preModalGameCode");
+      if (codeSpan) codeSpan.textContent = code;
+      if (gameSpan) gameSpan.textContent = LMS_CONTEXT.displayGameCode;
+
+      const headEl = document.getElementById("preGameStatusModalHead");
+      const bodyEl = document.getElementById("preGameStatusModalBody");
+      if (!headEl || !bodyEl) return;
+
+      const keys = getAll24TrialKeys();
+      headEl.innerHTML = `<tr><th class="text-left">Level-Trial</th>${keys.map(k => `<th>${k}</th>`).join("")}</tr>`;
+
+      const stuMap = preGameTrialHistory[code] || {};
+      const defs = [
+        { subIdx: 1, field: "date", label: "Sub1_Date(DDMMMYY)" },
+        { subIdx: 1, field: "time", label: "Sub1_Time(HH:MM:SS)" },
+        { subIdx: 1, field: "usedTime", label: "Sub1_UsedTime(hh:mm:ss)" },
+        { subIdx: 2, field: "date", label: "Sub2_Date(DDMMMYY)" },
+        { subIdx: 2, field: "time", label: "Sub2_Time(HH:MM:SS)" },
+        { subIdx: 2, field: "usedTime", label: "Sub2_UsedTime(hh:mm:ss)" },
+        { subIdx: 3, field: "date", label: "Sub3_Date(DDMMMYY)" },
+        { subIdx: 3, field: "time", label: "Sub3_Time(HH:MM:SS)" },
+        { subIdx: 3, field: "usedTime", label: "Sub3_UsedTime(hh:mm:ss)" }
+      ];
+
+      bodyEl.innerHTML = defs.map(def => {
+        const tds = keys.map(k => {
+          let rawVal = "";
+          let isUpto = false;
+          if (k === "upto L8-T3") {
+            isUpto = true;
+            for (let lvl = 8; lvl >= 1 && !rawVal; lvl--) {
+              for (let t = 3; t >= 1 && !rawVal; t--) {
+                const arr = stuMap[`L${lvl}-T${t}`] || [];
+                const hit = arr.find(x => x.subIndex === def.subIdx);
+                if (hit && hit[def.field]) rawVal = hit[def.field];
+              }
+            }
+          } else {
+            const arr = stuMap[k] || [];
+            const hit = arr.find(x => x.subIndex === def.subIdx);
+            if (hit && hit[def.field]) rawVal = hit[def.field];
+          }
+          const displayVal = def.field === "date" ? formatShortDateDDMMMYY(rawVal) : formatHMSOnly(rawVal);
+          return `<td class="font-mono ${isUpto ? 'font-bold text-indigo-700' : 'text-emerald-700'}">${displayVal}</td>`;
+        }).join("");
+        return `<tr><td class="pre-trial-label-col">${def.label}</td>${tds}</tr>`;
+      }).join("");
+    }
+
+    async function loadPreGameTrialStatus() {
+      renderPreGameTrialStatusModal();
+      try {
+        const res = await fetch(`${GAS_WEBAPP_URL}?action=getDashboard&gameCode=${encodeURIComponent(LMS_CONTEXT.gameCode)}&shortCode=${encodeURIComponent(LMS_CONTEXT.shortCode)}`, { cache: "no-store" });
+        const data = await res.json();
+        if (data && data.trialHistoryByStudent) {
+          preGameTrialHistory = data.trialHistoryByStudent;
+        }
+      } catch (e) {}
+      renderPreGameTrialStatusModal();
+    }
+
+    function openPreGameTrialStatus() {
+      renderPreGameTrialStatusModal();
+      const modal = document.getElementById("preGameTrialStatusModal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    function dismissPreGameTrialStatus() {
+      const modal = document.getElementById("preGameTrialStatusModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+      toggleGameFullscreen();
+      if (!levelStartTime) {
+        startLevelTimer();
+      }
+    }
+
+    /* =====================================================================
+       0D. TOP TABLE: TTS, STT & RED DRIVE RECORDING
+       ===================================================================== */
+    let activePromptRecorder = null;
+    let activePromptKey = null;
+    let activePromptText = "";
+    let activePromptChunks = [];
+    let activeSttRecognition = null;
+    const savedPromptAudioMap = {};
+    const sttTranscriptMap = {};
+
+    function sanitizePromptKey(k) {
+      return String(k || "prompt").replace(/[^a-zA-Z0-9_-]/g, "_");
+    }
+
+    function setRecBtnVisual(promptKey, state) {
+      const btn = document.getElementById(`rec-btn-${sanitizePromptKey(promptKey)}`);
+      if (!btn) return;
+      btn.classList.remove("recording", "saved");
+      if (state === "recording") {
+        btn.classList.add("recording");
+        btn.textContent = "Stop";
+      } else if (state === "saved") {
+        btn.classList.add("saved");
+        btn.textContent = "Saved";
+      } else {
+        btn.textContent = "Rec";
+      }
+    }
+
+    function updateAudioStatusCell(promptKey, msg) {
+      const cell = document.getElementById(`audio-status-${sanitizePromptKey(promptKey)}`);
+      if (cell) cell.textContent = msg;
+    }
+
+    function runSttForPrompt(promptKey) {
+      const cleanKey = sanitizePromptKey(promptKey);
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const btn = document.getElementById(`stt-btn-${cleanKey}`);
+
+      if (!SpeechRec) {
+        updateAudioStatusCell(cleanKey, "STT not supported in this browser");
+        return;
+      }
+
+      if (activeSttRecognition) {
+        try { activeSttRecognition.stop(); } catch (e) {}
+        activeSttRecognition = null;
+      }
+
+      const rec = new SpeechRec();
+      rec.lang = "en-IN";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      if (btn) btn.classList.add("listening");
+      updateAudioStatusCell(cleanKey, "Listening...");
+
+      rec.onresult = (event) => {
+        const transcript = event.results[0][0].transcript || "";
+        sttTranscriptMap[cleanKey] = transcript;
+        updateAudioStatusCell(cleanKey, `Heard: "${transcript}"`);
+      };
+
+      rec.onerror = () => {
+        updateAudioStatusCell(cleanKey, "Could not hear clearly. Try again.");
+      };
+
+      rec.onend = () => {
+        if (btn) btn.classList.remove("listening");
+        activeSttRecognition = null;
+      };
+
+      activeSttRecognition = rec;
+      rec.start();
+    }
+
+    async function togglePromptRecording(promptKey, promptText) {
+      const cleanKey = sanitizePromptKey(promptKey);
+
+      if (activePromptRecorder && activePromptRecorder.state === "recording") {
+        const wasSamePrompt = (activePromptKey === cleanKey);
+        activePromptRecorder.stop();
+        if (wasSamePrompt) return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        updateAudioStatusCell(cleanKey, "Mic not supported");
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        activePromptChunks = [];
+        activePromptKey = cleanKey;
+        activePromptText = String(promptText || cleanKey);
+        const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+          ? "audio/webm;codecs=opus"
+          : (MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "");
+
+        activePromptRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+        activePromptRecorder.ondataavailable = (evt) => {
+          if (evt.data && evt.data.size > 0) activePromptChunks.push(evt.data);
+        };
+
+        activePromptRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          const recordedKey = activePromptKey;
+          const recordedText = activePromptText;
+          const blob = new Blob(activePromptChunks, { type: activePromptRecorder.mimeType || "audio/webm" });
+          setRecBtnVisual(recordedKey, "saved");
+          uploadPromptAudioToDrive(blob, recordedKey, recordedText);
+        };
+
+        activePromptRecorder.start();
+        setRecBtnVisual(cleanKey, "recording");
+        updateAudioStatusCell(cleanKey, "Recording... tap Stop");
+      } catch (err) {
+        updateAudioStatusCell(cleanKey, "Mic permission denied");
+      }
+    }
+
+    function uploadPromptAudioToDrive(blob, promptKey, promptText) {
+      if (!blob) return;
+      const fileName = `${LMS_CONTEXT.gameCode}_L${currentLevel}_T${currentTrial}_${LMS_CONTEXT.shortCode}_${promptKey}_${Date.now()}.webm`;
+      updateAudioStatusCell(promptKey, `Uploading ${fileName}...`);
+
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const dataUrl = String(reader.result || "");
+        const base64Audio = dataUrl.includes(",") ? dataUrl.split(",")[1] : dataUrl;
+
+        const payload = {
+          action: "saveVoiceRecording",
+          folderId: AUDIO_DRIVE_FOLDER_ID,
+          gameCode: LMS_CONTEXT.gameCode,
+          level: currentLevel,
+          trial: currentTrial,
+          promptKey: promptKey,
+          promptText: promptText,
+          shortCode: LMS_CONTEXT.shortCode,
+          dbStuId: LMS_CONTEXT.dbStuId,
+          studentName: LMS_CONTEXT.studentName,
+          fileName: fileName,
+          mimeType: blob.type || "audio/webm",
+          audioBase64: base64Audio
+        };
+
+        savedPromptAudioMap[promptKey] = {
+          fileName: fileName,
+          promptText: promptText,
+          savedAt: new Date().toISOString()
+        };
+
+        fetch(GAS_WEBAPP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        })
+        .then(() => {
+          updateAudioStatusCell(promptKey, `Saved: ${fileName}`);
+        })
+        .catch(() => {
+          updateAudioStatusCell(promptKey, "Upload queued");
+        });
+      };
+      reader.readAsDataURL(blob);
+    }
+
+    function getAudioItemsForCurrentLevel() {
+      const t = I18N[currentMedium];
+      const items = [
+        { key: "question", label: "Instruction", speak: t[`q${currentLevel}`] }
+      ];
+
+      if (currentLevel === 1) {
+        const set = LEVEL1_SETS[currentSetIndex % LEVEL1_SETS.length];
+        items.push({ key: "passage", label: "Full Passage", speak: set.fullReadText });
+        set.sentences.forEach((s, idx) => items.push({ key: `s${idx + 1}`, label: `Sentence ${idx + 1}`, speak: s.speakText }));
+      } else if (currentLevel === 2) {
+        const set = LEVEL2_SETS[currentSetIndex % LEVEL2_SETS.length];
+        set.forEach((r, idx) => items.push({ key: `cw${idx + 1}`, label: `${r.left} + ${r.right}`, speak: `${r.left} and ${r.right}` }));
+      } else if (currentLevel === 3) {
+        const set = LEVEL3_SETS[currentSetIndex % LEVEL3_SETS.length];
+        set.forEach((r, idx) => items.push({ key: `pr${idx + 1}`, label: `Sentence ${idx + 1}`, speak: r.speakText }));
+      } else if (currentLevel === 4) {
+        const set = LEVEL4_SETS[currentSetIndex % LEVEL4_SETS.length];
+        set.forEach((r, idx) => items.push({ key: `pl${idx + 1}`, label: r.singular, speak: `${r.singular}, ${r.plural}` }));
+      } else if (currentLevel === 5) {
+        const set = LEVEL5_SETS[currentSetIndex % LEVEL5_SETS.length];
+        set.left.forEach((r, idx) => items.push({ key: `op${idx + 1}`, label: r.word, speak: r.word }));
+      } else if (currentLevel === 6) {
+        const set = LEVEL6_SETS[currentSetIndex % LEVEL6_SETS.length];
+        set.forEach((r, idx) => items.push({ key: `tn${idx + 1}`, label: `Sentence ${idx + 1}`, speak: r.speakText }));
+      } else if (currentLevel === 7) {
+        const set = LEVEL7_SETS[currentSetIndex % LEVEL7_SETS.length];
+        set.forEach((r, idx) => items.push({ key: `cj${idx + 1}`, label: `Sentence ${idx + 1}`, speak: r.speakText }));
+      } else if (currentLevel === 8) {
+        const set = LEVEL8_SETS[currentSetIndex % LEVEL8_SETS.length];
+        set.forEach((q, idx) => items.push({ key: `q${idx + 1}`, label: `Q${idx + 1}`, speak: q.qEn }));
+      }
+      return items;
+    }
+
+    function renderTopAudioControlTable() {
+      const tbody = document.getElementById("topAudioControlTableBody");
+      if (!tbody) return;
+
+      const items = getAudioItemsForCurrentLevel();
+      tbody.innerHTML = items.map(it => {
+        const cleanKey = sanitizePromptKey(it.key);
+        const escapedSpeak = String(it.speak || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+        const savedInfo = savedPromptAudioMap[cleanKey];
+        const sttInfo = sttTranscriptMap[cleanKey];
+        const statusText = sttInfo
+          ? `Heard: "${sttInfo}"`
+          : (savedInfo ? `Saved: ${savedInfo.fileName}` : "Ready");
+
+        return `
+          <tr>
+            <td class="font-bold text-slate-800 text-left">${it.label}</td>
+            <td>
+              <button type="button" onclick="speakText('${escapedSpeak}', 'EN')" class="tts-btn">TTS</button>
+            </td>
+            <td>
+              <button type="button" id="stt-btn-${cleanKey}" onclick="runSttForPrompt('${cleanKey}')" class="stt-btn">STT</button>
+            </td>
+            <td>
+              <button type="button" id="rec-btn-${cleanKey}" onclick="togglePromptRecording('${cleanKey}', '${escapedSpeak}')" class="rec-tts-btn ${savedInfo ? 'saved' : ''}">
+                ${savedInfo ? "Saved" : "Rec"}
+              </button>
+            </td>
+            <td id="audio-status-${cleanKey}" class="text-slate-600 font-semibold text-left truncate max-w-[260px]">${statusText}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    /* =====================================================================
+       0E. FULL-SCREEN SCREENSHOT CAPTURE
+       ===================================================================== */
+    async function captureFullScreenScreenshotBase64() {
+      try {
+        if (typeof html2canvas !== "function") return "";
+        const target = document.getElementById("fullGameCaptureRoot") || document.body;
+        const canvas = await html2canvas(target, {
+          useCORS: true,
+          backgroundColor: "#f0f9ff",
+          scale: 1
+        });
+        const dataUrl = canvas.toDataURL("image/png");
+        return dataUrl.includes(",") ? dataUrl.split(",")[1] : "";
+      } catch (e) {
+        return "";
+      }
+    }
+
+    /* =====================================================================
+       1. BILINGUAL INSTRUCTIONS & TTS
+       ===================================================================== */
+    let currentMedium = "EN";
+
+    const I18N = {
+      EN: {
+        q1: "Read the passage and fill in the blanks.",
+        how1: (t) => `How to Play (Trial ${t}/3): Drag or tap a word card into each blank in the travel diary and score 100% to auto-advance.`,
+        q2: "Join the two words to form a compound word.",
+        how2: (t) => `How to Play (Trial ${t}/3): Type or select the compound word formed by joining the two words. Score 100% to auto-advance.`,
+        q3: "Fill in the blanks with the correct preposition (in, on, under, near).",
+        how3: (t) => `How to Play (Trial ${t}/3): Look at each picture clue and select the right preposition. Score 100% to auto-advance.`,
+        q4: "Write the plural form of the given singular nouns.",
+        how4: (t) => `How to Play (Trial ${t}/3): Select or type the correct plural noun for each picture. Score 100% to auto-advance.`,
+        q5: "Match the words with their opposites.",
+        how5: (t) => `How to Play (Trial ${t}/3): Tap a word on the left and then tap its opposite on the right. Score 100% to auto-advance.`,
+        q6: "Choose the correct action verb (tense) to complete each sentence.",
+        how6: (t) => `How to Play (Trial ${t}/3): Pick the right verb form for each sentence. Score 100% to auto-advance.`,
+        q7: "Join the sentences using the suitable conjunction (and, but, because).",
+        how7: (t) => `How to Play (Trial ${t}/3): Choose the best conjunction to connect both parts. Score 100% to auto-advance.`,
+        q8: "Choose the correct answer.",
+        how8: (t) => `How to Play (Trial ${t}/3): Select the correct option (a, b, c, or d) for each question. Score 100% to auto-advance.`
+      },
+      TA: {
+        q1: "பத்தியைப் படித்துக் கோடிட்ட இடங்களை நிரப்புக.",
+        how1: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): சொல் அட்டையை இழுத்து அல்லது தொட்டுக் கோடிட்ட இடத்தில் வைத்து 100% மதிப்பெண்ணில் அடுத்த நிலைக்குச் செல்லவும்.`,
+        q2: "இரண்டு சொற்களையும் இணைத்துப் புதிய கூட்டுச்சொல் உருவாக்குக.",
+        how2: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): சரியான கூட்டுச்சொல்லைத் தேர்ந்தெடுக்கவும். 100% மதிப்பெண்ணில் தானாக அடுத்த முயற்சிக்குச் செல்லும்.`,
+        q3: "சரியான முன்னிடைச்சொல்லைத் (in, on, under, near) தேர்ந்தெடுத்து நிரப்புக.",
+        how3: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): படத்தைப் பார்த்துச் சரியான சொல்லைத் தேர்ந்தெடுக்கவும். 100% மதிப்பெண்ணில் அடுத்த நிலைக்குச் செல்லும்.`,
+        q4: "ஒருமைச் சொற்களுக்கு ஏற்ற பன்மைச் சொற்களை எழுதுக.",
+        how4: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): சரியான பன்மைச் சொல்லைத் தேர்ந்தெடுக்கவும். 100% மதிப்பெண்ணில் அடுத்த நிலைக்குச் செல்லும்.`,
+        q5: "எதிர்ச்சொற்களைப் பொருத்துக.",
+        how5: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): இடதுபுறச் சொல்லையும் வலதுபுற எதிர்ச்சொல்லையும் தொட்டுப் பொருத்தவும்.`,
+        q6: "சரியான வினைச்சொல்லைத் தேர்ந்தெடுத்து வாக்கியத்தை நிரப்புக.",
+        how6: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): சரியான வினைச்சொல்லைத் தேர்ந்தெடுக்கவும். 100% மதிப்பெண்ணில் அடுத்த நிலைக்குச் செல்லும்.`,
+        q7: "சரியான இணைப்புச்சொல்லைத் (and, but, because) தேர்ந்தெடுக்கவும்.",
+        how7: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): சரியான இணைப்புச்சொல்லைத் தேர்ந்தெடுக்கவும். 100% மதிப்பெண்ணில் அடுத்த நிலைக்குச் செல்லும்.`,
+        q8: "சரியான விடையைத் தேர்ந்தெடுத்து எழுதுக.",
+        how8: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): ஒவ்வொரு வினாவிற்கும் சரியான விடையைத் தொடவும்.`
+      }
+    };
+
+    function speakText(text, langOverride) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const isTamil = (langOverride || currentMedium) === "TA" || /[\u0B80-\u0BFF]/.test(text);
+      utter.lang = isTamil ? "ta-IN" : "en-IN";
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function setMedium(lang) {
+      currentMedium = lang;
+      const enBtn = document.getElementById("langEnBtn");
+      const taBtn = document.getElementById("langTaBtn");
+      if (lang === "EN") {
+        enBtn.className = "bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer";
+        taBtn.className = "bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer";
+      } else {
+        taBtn.className = "bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer";
+        enBtn.className = "bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer";
+      }
+      renderCurrentLevel();
+    }
+
+    /* =====================================================================
+       2. CUSTOM SVG ILLUSTRATIONS FOR LEVEL 6.1 (PRIYA'S TRAVEL DIARY)
+       ===================================================================== */
+    function getClueSvg(clueType) {
+      if (clueType === "crowd") {
+        return `<svg viewBox="0 0 64 56" class="w-11 h-10">
+          <circle cx="16" cy="16" r="5" fill="#f97316"/><rect x="11" y="22" width="10" height="16" rx="3" fill="#0284c7"/>
+          <circle cx="32" cy="14" r="5.5" fill="#eab308"/><rect x="26" y="20" width="12" height="18" rx="3" fill="#db2777"/>
+          <circle cx="48" cy="16" r="5" fill="#10b981"/><rect x="43" y="22" width="10" height="16" rx="3" fill="#7c3aed"/>
+          <circle cx="24" cy="28" r="4.5" fill="#38bdf8"/><rect x="19" y="33" width="10" height="16" rx="3" fill="#f59e0b"/>
+          <circle cx="40" cy="28" r="4.5" fill="#f43f5e"/><rect x="35" y="33" width="10" height="16" rx="3" fill="#059669"/>
+        </svg>`;
+      }
+      if (clueType === "bow") {
+        return `<svg viewBox="0 0 64 56" class="w-11 h-10">
+          <path d="M16,10 C42,10 42,46 16,46" fill="none" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
+          <line x1="16" y1="10" x2="16" y2="46" stroke="#475569" stroke-width="1.5"/>
+          <line x1="10" y1="28" x2="52" y2="28" stroke="#0f172a" stroke-width="2.5"/>
+          <polygon points="54,28 45,23 45,33" fill="#dc2626"/>
+          <polygon points="10,28 16,24 16,32" fill="#f59e0b"/>
+        </svg>`;
+      }
+      if (clueType === "oil") {
+        return `<svg viewBox="0 0 64 56" class="w-11 h-10">
+          <rect x="8" y="14" width="24" height="14" rx="4" transform="rotate(25 20 21)" fill="#b45309"/>
+          <path d="M30,24 Q36,34 34,44" fill="none" stroke="#facc15" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="14" y="42" width="38" height="8" rx="3" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
+        </svg>`;
+      }
+      if (clueType === "gourd") {
+        return `<svg viewBox="0 0 64 56" class="w-11 h-10">
+          <path d="M32,7 L32,12" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="32" cy="19" r="7.5" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>
+          <circle cx="32" cy="36" r="12" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
+        </svg>`;
+      }
+      if (clueType === "stick") {
+        return `<svg viewBox="0 0 64 56" class="w-11 h-10">
+          <path d="M40,14 C40,8 48,8 48,14 L22,48" fill="none" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>`;
+      }
+      return "";
+    }
+
+    /* =====================================================================
+       3. QUESTION SETS FOR LEVELS 6.1 TO 6.8 (E529)
+       ===================================================================== */
+    const LEVEL1_SETS = [
+      {
+        title: "This is the travel diary of Priya’s visit to a car festival.",
+        wordBank: [
+          { id: "w1", text: "gourd", isDistractor: false },
+          { id: "w2", text: "crowd", isDistractor: false },
+          { id: "w3", text: "oil", isDistractor: false },
+          { id: "w4", text: "a bow and an arrow", isDistractor: false },
+          { id: "w5", text: "walking stick", isDistractor: false },
+          { id: "d1", text: "chariot", isDistractor: true },
+          { id: "d2", text: "basket", isDistractor: true }
+        ],
+        sentences: [
+          { id: "b1", pre: "I saw a large", ans: "crowd", clue: "crowd", post: "of people on the street.", speakText: "I saw a large crowd of people on the street." },
+          { id: "b2", pre: "An archer held", ans: "a bow and an arrow", clue: "bow", post: "in his hands.", speakText: "An archer held a bow and an arrow in his hands." },
+          { id: "b3", pre: "A man was selling", ans: "oil", clue: "oil", post: "in a shop.", speakText: "A man was selling oil in a shop." },
+          { id: "b4", pre: "He poured it into the", ans: "gourd", clue: "gourd", post: ". The gourd is pear shaped and strong.", speakText: "He poured it into the gourd. The gourd is pear shaped and strong." },
+          { id: "b5", pre: "I saw an old man. He held a", ans: "walking stick", clue: "stick", post: "in his hands.", speakText: "I saw an old man. He held a walking stick in his hands." }
+        ],
+        fullReadText: "This is the travel diary of Priya's visit to a car festival. I saw a large crowd of people on the street. An archer held a bow and an arrow in his hands. A man was selling oil in a shop. He poured it into the gourd. The gourd is pear shaped and strong. I saw an old man. He held a walking stick in his hands."
+      },
+      {
+        title: "This is the travel diary of Priya’s visit to a car festival. (Trial 2)",
+        wordBank: [
+          { id: "w1", text: "walking stick", isDistractor: false },
+          { id: "w2", text: "oil", isDistractor: false },
+          { id: "w3", text: "gourd", isDistractor: false },
+          { id: "w4", text: "crowd", isDistractor: false },
+          { id: "w5", text: "a bow and an arrow", isDistractor: false },
+          { id: "d1", text: "drum", isDistractor: true },
+          { id: "d2", text: "garland", isDistractor: true }
+        ],
+        sentences: [
+          { id: "b1", pre: "An archer held", ans: "a bow and an arrow", clue: "bow", post: "in his hands.", speakText: "An archer held a bow and an arrow in his hands." },
+          { id: "b2", pre: "I saw a large", ans: "crowd", clue: "crowd", post: "of people on the street.", speakText: "I saw a large crowd of people on the street." },
+          { id: "b3", pre: "I saw an old man. He held a", ans: "walking stick", clue: "stick", post: "in his hands.", speakText: "I saw an old man. He held a walking stick in his hands." },
+          { id: "b4", pre: "A man was selling", ans: "oil", clue: "oil", post: "in a shop.", speakText: "A man was selling oil in a shop." },
+          { id: "b5", pre: "He poured it into the", ans: "gourd", clue: "gourd", post: ". The gourd is pear shaped and strong.", speakText: "He poured it into the gourd. The gourd is pear shaped and strong." }
+        ],
+        fullReadText: "An archer held a bow and an arrow in his hands. I saw a large crowd of people on the street. I saw an old man. He held a walking stick in his hands. A man was selling oil in a shop. He poured it into the gourd."
+      },
+      {
+        title: "This is the travel diary of Priya’s visit to a car festival. (Trial 3)",
+        wordBank: [
+          { id: "w1", text: "oil", isDistractor: false },
+          { id: "w2", text: "walking stick", isDistractor: false },
+          { id: "w3", text: "a bow and an arrow", isDistractor: false },
+          { id: "w4", text: "gourd", isDistractor: false },
+          { id: "w5", text: "crowd", isDistractor: false },
+          { id: "d1", text: "temple", isDistractor: true },
+          { id: "d2", text: "wheel", isDistractor: true }
+        ],
+        sentences: [
+          { id: "b1", pre: "He poured it into the", ans: "gourd", clue: "gourd", post: ". The gourd is pear shaped and strong.", speakText: "He poured it into the gourd. The gourd is pear shaped and strong." },
+          { id: "b2", pre: "I saw an old man. He held a", ans: "walking stick", clue: "stick", post: "in his hands.", speakText: "I saw an old man. He held a walking stick in his hands." },
+          { id: "b3", pre: "I saw a large", ans: "crowd", clue: "crowd", post: "of people on the street.", speakText: "I saw a large crowd of people on the street." },
+          { id: "b4", pre: "An archer held", ans: "a bow and an arrow", clue: "bow", post: "in his hands.", speakText: "An archer held a bow and an arrow in his hands." },
+          { id: "b5", pre: "A man was selling", ans: "oil", clue: "oil", post: "in a shop.", speakText: "A man was selling oil in a shop." }
+        ],
+        fullReadText: "He poured it into the gourd. I saw an old man. He held a walking stick in his hands. I saw a large crowd of people on the street. An archer held a bow and an arrow in his hands. A man was selling oil in a shop."
+      }
+    ];
+
+    const LEVEL2_SETS = [
+      [
+        { id: "cw1", icon: "☀️ + 🌻", left: "sun", right: "flower", options: ["sunflower", "sunlight", "sunshine"], ans: "sunflower" },
+        { id: "cw2", icon: "🌧️ + 🎀", left: "rain", right: "bow", options: ["raincoat", "rainbow", "raindrop"], ans: "rainbow" },
+        { id: "cw3", icon: "🦶 + ⚽", left: "foot", right: "ball", options: ["football", "footpath", "footprint"], ans: "football" },
+        { id: "cw4", icon: "🦋 + 🪰", left: "butter", right: "fly", options: ["butterfly", "buttermilk", "buttercup"], ans: "butterfly" }
+      ],
+      [
+        { id: "cw1", icon: "🌙 + 💡", left: "moon", right: "light", options: ["moonlight", "moonwalk", "moonbeam"], ans: "moonlight" },
+        { id: "cw2", icon: "📚 + 🐛", left: "book", right: "worm", options: ["bookshelf", "bookmark", "bookworm"], ans: "bookworm" },
+        { id: "cw3", icon: "⭐ + 🐟", left: "star", right: "fish", options: ["starfish", "starlight", "stargaze"], ans: "starfish" },
+        { id: "cw4", icon: "🏫 + 🎒", left: "school", right: "bag", options: ["schoolbus", "schoolbag", "schoolyard"], ans: "schoolbag" }
+      ]
+    ];
+
+    const LEVEL3_SETS = [
+      [
+        { id: "pr1", icon: "🐈📦", text: "The cat is ______ the box.", ans: "in", speakText: "The cat is in the box." },
+        { id: "pr2", icon: "📕🪑", text: "The book is ______ the table.", ans: "on", speakText: "The book is on the table." },
+        { id: "pr3", icon: "🐕🌳", text: "The dog is sleeping ______ the tree.", ans: "under", speakText: "The dog is sleeping under the tree." },
+        { id: "pr4", icon: "🏫🚌", text: "The bus stopped ______ the school.", ans: "near", speakText: "The bus stopped near the school." }
+      ],
+      [
+        { id: "pr1", icon: "🍎🧺", text: "The apples are ______ the basket.", ans: "in", speakText: "The apples are in the basket." },
+        { id: "pr2", icon: "🐦🏠", text: "A bird is sitting ______ the roof.", ans: "on", speakText: "A bird is sitting on the roof." },
+        { id: "pr3", icon: "👟🛏️", text: "My shoes are ______ the cot.", ans: "under", speakText: "My shoes are under the cot." },
+        { id: "pr4", icon: "🏡🌴", text: "There is a well ______ our house.", ans: "near", speakText: "There is a well near our house." }
+      ]
+    ];
+
+    const LEVEL4_SETS = [
+      [
+        { id: "pl1", icon: "🥭", singular: "mango", options: ["mangos", "mangoes", "mango"], plural: "mangoes" },
+        { id: "pl2", icon: "🍃", singular: "leaf", options: ["leafs", "leaves", "leave"], plural: "leaves" },
+        { id: "pl3", icon: "👶", singular: "baby", options: ["babys", "babies", "babyes"], plural: "babies" },
+        { id: "pl4", icon: "🦷", singular: "tooth", options: ["tooths", "teeth", "teethes"], plural: "teeth" }
+      ],
+      [
+        { id: "pl1", icon: "🍅", singular: "tomato", options: ["tomatos", "tomatoes", "tomato"], plural: "tomatoes" },
+        { id: "pl2", icon: "🔪", singular: "knife", options: ["knifes", "knives", "knive"], plural: "knives" },
+        { id: "pl3", icon: "🦋", singular: "butterfly", options: ["butterflys", "butterflies", "butterflyes"], plural: "butterflies" },
+        { id: "pl4", icon: "🦶", singular: "foot", options: ["foots", "feet", "feets"], plural: "feet" }
+      ]
+    ];
+
+    const LEVEL5_SETS = [
+      {
+        left: [
+          { id: "L1", key: "big", word: "big" },
+          { id: "L2", key: "happy", word: "happy" },
+          { id: "L3", key: "strong", word: "strong" },
+          { id: "L4", key: "old", word: "old" }
+        ],
+        right: [
+          { id: "R1", key: "weak", word: "weak" },
+          { id: "R2", key: "young", word: "young" },
+          { id: "R3", key: "small", word: "small" },
+          { id: "R4", key: "sad", word: "sad" }
+        ]
+      },
+      {
+        left: [
+          { id: "L1", key: "hot", word: "hot" },
+          { id: "L2", key: "fast", word: "fast" },
+          { id: "L3", key: "day", word: "day" },
+          { id: "L4", key: "open", word: "open" }
+        ],
+        right: [
+          { id: "R1", key: "night", word: "night" },
+          { id: "R2", key: "close", word: "close" },
+          { id: "R3", key: "cold", word: "cold" },
+          { id: "R4", key: "slow", word: "slow" }
+        ]
+      }
+    ];
+
+    const LEVEL6_SETS = [
+      [
+        { id: "tn1", text: "Priya ______ the car festival yesterday.", options: ["visit", "visited", "visiting"], ans: "visited", speakText: "Priya visited the car festival yesterday." },
+        { id: "tn2", text: "The birds ______ in the sky every morning.", options: ["fly", "flew", "flying"], ans: "fly", speakText: "The birds fly in the sky every morning." },
+        { id: "tn3", text: "We ______ a story tomorrow.", options: ["read", "will read", "reading"], ans: "will read", speakText: "We will read a story tomorrow." },
+        { id: "tn4", text: "The old man ______ a walking stick.", options: ["hold", "held", "holding"], ans: "held", speakText: "The old man held a walking stick." }
+      ],
+      [
+        { id: "tn1", text: "Karthik ______ to school by bicycle daily.", options: ["goes", "went", "going"], ans: "goes", speakText: "Karthik goes to school by bicycle daily." },
+        { id: "tn2", text: "She ______ a sweet song last night.", options: ["sing", "sang", "singing"], ans: "sang", speakText: "She sang a sweet song last night." },
+        { id: "tn3", text: "They ______ cricket next Sunday.", options: ["played", "will play", "playing"], ans: "will play", speakText: "They will play cricket next Sunday." },
+        { id: "tn4", text: "The shopkeeper ______ oil in a gourd.", options: ["pours", "poured", "pouring"], ans: "poured", speakText: "The shopkeeper poured oil in a gourd." }
+      ]
+    ];
+
+    const LEVEL7_SETS = [
+      [
+        { id: "cj1", text: "Priya bought a gourd ______ a walking stick.", options: ["and", "but", "because"], ans: "and", speakText: "Priya bought a gourd and a walking stick." },
+        { id: "cj2", text: "The gourd is light ______ it is very strong.", options: ["and", "but", "because"], ans: "but", speakText: "The gourd is light but it is very strong." },
+        { id: "cj3", text: "The old man used a stick ______ he could not walk fast.", options: ["and", "but", "because"], ans: "because", speakText: "The old man used a stick because he could not walk fast." },
+        { id: "cj4", text: "Arun studied well ______ scored full marks.", options: ["and", "but", "because"], ans: "and", speakText: "Arun studied well and scored full marks." }
+      ],
+      [
+        { id: "cj1", text: "Meena likes mangoes ______ bananas.", options: ["and", "but", "because"], ans: "and", speakText: "Meena likes mangoes and bananas." },
+        { id: "cj2", text: "He ran fast ______ missed the bus.", options: ["and", "but", "because"], ans: "but", speakText: "He ran fast but missed the bus." },
+        { id: "cj3", text: "We stayed indoors ______ it was raining.", options: ["and", "but", "because"], ans: "because", speakText: "We stayed indoors because it was raining." },
+        { id: "cj4", text: "The elephant is big ______ the ant is small.", options: ["and", "but", "because"], ans: "but", speakText: "The elephant is big but the ant is small." }
+      ]
+    ];
+
+    const LEVEL8_SETS = [
+      [
+        { id: "q1", qEn: "1) Where did Priya go in her travel diary?", options: ["To a zoo", "To a car festival", "To a beach", "To a library"], correctIdx: 1 },
+        { id: "q2", qEn: "2) What did the archer hold in his hands?", options: ["A walking stick", "A gourd", "A bow and an arrow", "A drum"], correctIdx: 2 },
+        { id: "q3", qEn: "3) What shape is the gourd?", options: ["Square shaped", "Pear shaped", "Triangle shaped", "Star shaped"], correctIdx: 1 },
+        { id: "q4", qEn: "4) Who held a walking stick?", options: ["An old man", "An archer", "A shopkeeper", "A child"], correctIdx: 0 }
+      ],
+      [
+        { id: "q1", qEn: "1) What was the man selling in the shop?", options: ["Milk", "Oil", "Honey", "Water"], correctIdx: 1 },
+        { id: "q2", qEn: "2) Where did the man pour the oil?", options: ["Into a cup", "Into a gourd", "Into a bag", "Into a plate"], correctIdx: 1 },
+        { id: "q3", qEn: "3) Which word means 'a large number of people'?", options: ["Crowd", "Gourd", "Archer", "Diary"], correctIdx: 0 },
+        { id: "q4", qEn: "4) Choose the correct compound word:", options: ["walkstick", "walking stick", "stickwalk", "walkings"], correctIdx: 1 }
+      ]
+    ];
+
+    /* =====================================================================
+       4. STATE MANAGEMENT & TIMER
+       ===================================================================== */
+    const TOTAL_LEVELS = 8;
+    const TRIALS_PER_LEVEL = 3;
+    let currentLevel = parseInt(urlParams.get("level"), 10) || 1;
+    if (currentLevel < 1 || currentLevel > TOTAL_LEVELS) currentLevel = 1;
+    let currentTrial = parseInt(urlParams.get("trialId"), 10) || 1;
+    if (currentTrial < 1 || currentTrial > TRIALS_PER_LEVEL) currentTrial = 1;
+
+    let currentSetIndex = 0;
+    let totalGameScore = 0;
+    let totalGameMaxScore = 0;
+    let levelStartTime = null;
+    let timerInterval = null;
+    let trialRecords = [];
+    let isTrialSubmitted = false;
+
+    let l1Placements = {};
+    let l1SelectedWordId = null;
+    let l2Answers = {};
+    let l3Answers = {};
+    let l4Answers = {};
+    let l5SelectedLeft = null;
+    let l5Links = {};
+    let l6Answers = {};
+    let l7Answers = {};
+    let l8SelectedIdx = {};
+
+    function startLevelTimer() {
+      levelStartTime = Date.now();
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        const sec = Math.floor((Date.now() - levelStartTime) / 1000);
+        const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+        const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+        const s = String(sec % 60).padStart(2, "0");
+        const el = document.getElementById("timerDisplay");
+        if (el) el.textContent = `${h}:${m}:${s}`;
+      }, 1000);
+    }
+
+    function getElapsedSeconds() {
+      if (!levelStartTime) return 0;
+      return Math.max(1, Math.floor((Date.now() - levelStartTime) / 1000));
+    }
+
+    function formatSecHMS(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function playToneFeedback(isGood) {
+      try {
+        if (typeof Tone === "undefined") return;
+        const synth = new Tone.Synth().toDestination();
+        if (isGood) {
+          synth.triggerAttackRelease("C5", "16n");
+          setTimeout(() => synth.triggerAttackRelease("E5", "16n"), 90);
+          setTimeout(() => synth.triggerAttackRelease("G5", "8n"), 180);
+        } else {
+          synth.triggerAttackRelease("E3", "8n");
+        }
+      } catch (e) {}
+    }
+
+    /* =====================================================================
+       5. LEVEL RENDERERS (6.1 TO 6.8)
+       ===================================================================== */
+    function updateHeaderAndBadges() {
+      const t = I18N[currentMedium];
+      const headerEl = document.getElementById("textbookHeader");
+      const badgeEl = document.getElementById("badgeActivityCode");
+      const titleEl = document.getElementById("mainQuestionTitle");
+      const scrollEl = document.getElementById("howToPlayScrollingText");
+
+      document.getElementById("studentInfoBadge").textContent = `${LMS_CONTEXT.shortCode} • ${LMS_CONTEXT.studentName}`;
+      document.getElementById("levelDisplay").textContent = `Level${currentLevel}-E529-6.${currentLevel}`;
+      document.getElementById("trialBadge").textContent = `Trial ${currentTrial}/${TRIALS_PER_LEVEL}`;
+      document.getElementById("scoreCounter").textContent = `Score: ${totalGameScore}/${Math.max(36, totalGameMaxScore)}`;
+
+      headerEl.className = `textbook-header-l${currentLevel} px-3 py-1.5 sm:px-4 sm:py-2 flex flex-wrap items-center justify-between gap-2`;
+      badgeEl.textContent = `6.${currentLevel}`;
+      titleEl.textContent = t[`q${currentLevel}`];
+
+      if (scrollEl) {
+        const howMsg = t[`how${currentLevel}`](currentTrial);
+        scrollEl.textContent = `${howMsg}   •   ${howMsg}`;
+      }
+
+      const t2Btn = document.getElementById("trial2Btn");
+      const t3Btn = document.getElementById("trial3Btn");
+      if (t2Btn) t2Btn.disabled = (currentTrial >= 2);
+      if (t3Btn) t3Btn.disabled = (currentTrial >= 3);
+    }
+
+    function renderCurrentLevel() {
+      isTrialSubmitted = false;
+      const fb = document.getElementById("feedbackBanner");
+      if (fb) {
+        fb.classList.add("hidden");
+        fb.textContent = "";
+      }
+
+      updateHeaderAndBadges();
+      renderTopAudioControlTable();
+
+      const rowsContainer = document.getElementById("rowsContainer");
+      rowsContainer.innerHTML = "";
+
+      if (currentLevel === 1) renderLevel1();
+      else if (currentLevel === 2) renderLevel2();
+      else if (currentLevel === 3) renderLevel3();
+      else if (currentLevel === 4) renderLevel4();
+      else if (currentLevel === 5) renderLevel5();
+      else if (currentLevel === 6) renderLevel6();
+      else if (currentLevel === 7) renderLevel7();
+      else if (currentLevel === 8) renderLevel8();
+    }
+
+    /* ----- LEVEL 6.1: PRIYA'S TRAVEL DIARY (MATCHES ATTACHED IMAGE) ----- */
+    function renderLevel1() {
+      const set = LEVEL1_SETS[currentSetIndex % LEVEL1_SETS.length];
+      const rowsContainer = document.getElementById("rowsContainer");
+      rowsContainer.innerHTML = "";
+
+      const usedIds = new Set(Object.values(l1Placements));
+
+      const card = document.createElement("div");
+      card.className = "bg-amber-50/70 border-2 border-rose-300 rounded-2xl p-3 sm:p-4 space-y-3 shadow-inner";
+
+      const wordBankHTML = set.wordBank.map(w => {
+        const isUsed = usedIds.has(w.id);
+        const isSel = l1SelectedWordId === w.id;
+        return `
+          <button
+            type="button"
+            draggable="${!isUsed}"
+            ondragstart="event.dataTransfer.setData('text/plain', '${w.id}')"
+            onclick="selectL1Word('${w.id}')"
+            class="word-pill-card text-xs sm:text-sm ${w.isDistractor ? 'distractor-pill' : ''} ${isUsed ? 'used' : ''} ${isSel ? 'selected' : ''}"
+          >
+            ${w.text}
+          </button>
+        `;
+      }).join("");
+
+      const sentencesHTML = set.sentences.map(s => {
+        const placedId = l1Placements[s.id];
+        const placedWord = placedId ? set.wordBank.find(w => w.id === placedId) : null;
+        return `
+          <div class="bg-white/90 border border-slate-200 rounded-xl px-3 py-2 text-sm sm:text-base font-bold text-slate-900 leading-relaxed flex flex-wrap items-center gap-1">
+            <span>${s.pre}</span>
+            <span
+              id="l1-slot-${s.id}"
+              onclick="handleL1SlotTap('${s.id}')"
+              ondragover="event.preventDefault(); this.classList.add('drag-over')"
+              ondragleave="this.classList.remove('drag-over')"
+              ondrop="handleL1Drop(event, '${s.id}')"
+              class="blank-slot-inline ${placedWord ? 'filled' : ''}"
+            >
+              ${placedWord ? placedWord.text : 'Tap / Drop'}
+            </span>
+            <span class="picture-clue-box" title="${s.clue}">${getClueSvg(s.clue)}</span>
+            <span>${s.post}</span>
+          </div>
+        `;
+      }).join("");
+
+      card.innerHTML = `
+        <div class="font-extrabold text-sm sm:text-base text-slate-900">
+          ${set.title}
+        </div>
+        <div class="flex flex-wrap items-center gap-2 bg-white p-2.5 rounded-xl border border-rose-200">
+          ${wordBankHTML}
+        </div>
+        <div class="space-y-2">
+          ${sentencesHTML}
+        </div>
+      `;
+      rowsContainer.appendChild(card);
+    }
+
+    function selectL1Word(wordId) {
+      l1SelectedWordId = (l1SelectedWordId === wordId) ? null : wordId;
+      renderLevel1();
+    }
+
+    function handleL1Drop(e, slotId) {
+      e.preventDefault();
+      const wordId = e.dataTransfer.getData("text/plain");
+      if (!wordId) return;
+      l1Placements[slotId] = wordId;
+      l1SelectedWordId = null;
+      renderLevel1();
+    }
+
+    function handleL1SlotTap(slotId) {
+      if (l1SelectedWordId) {
+        l1Placements[slotId] = l1SelectedWordId;
+        l1SelectedWordId = null;
+        renderLevel1();
+      } else if (l1Placements[slotId]) {
+        delete l1Placements[slotId];
+        renderLevel1();
+      }
+    }
+
+    /* ----- LEVEL 6.2: COMPOUND WORDS ----- */
+    function renderLevel2() {
+      const set = LEVEL2_SETS[currentSetIndex % LEVEL2_SETS.length];
+      const rowsContainer = document.getElementById("rowsContainer");
+      rowsContainer.innerHTML = "";
+
+      const grid = document.createElement("div");
+      grid.className = "grid grid-cols-1 md:grid-cols-2 gap-2.5";
+
+      set.forEach(item => {
+        const val = l2Answers[item.id] || "";
+        const card = document.createElement("div");
+        card.id = `l2-card-${item.id}`;
+        card.className = "row-card-status bg-white border-2 border-teal-200 rounded-xl p-3 flex items-center justify-between gap-2 shadow-sm";
+        card.innerHTML = `
+          <div class="flex items-center gap-2 font-extrabold text-sm sm:text-base text-slate-900">
+            <span class="text-xl">${item.icon}</span>
+            <span class="px-2.5 py-0.5 rounded-lg bg-teal-50 border border-teal-300">${item.left}</span>
+            <span>+</span>
+            <span class="px-2.5 py-0.5 rounded-lg bg-teal-50 border border-teal-300">${item.right}</span>
+            <span>=</span>
+          </div>
+          <select onchange="l2Answers['${item.id}']=this.value" class="eng-select text-sm">
+            <option value="">Choose word</option>
+            ${item.options.map(opt => `<option value="${opt}" ${val === opt ? 'selected' : ''}>${opt}</option>`).join("")}
+          </select>
+        `;
+        grid.appendChild(card);
+      });
+      rowsContainer.appendChild(grid);
+    }
+
+    /* ----- LEVEL 6.3: PREPOSITIONS ----- */
+    function renderLevel3() {
+      const set = LEVEL3_SETS[currentSetIndex % LEVEL3_SETS.length];
+      const rowsContainer = document.getElementById("rowsContainer");
+      rowsContainer.innerHTML = "";
+
+      const grid = document.createElement("div");
+      grid.className = "grid grid-cols-1 md:grid-cols-2 gap-2.5";
+
+      set.forEach(item => {
+        const val = l3Answers[item.id] || "";
+        const card = document.createElement("div");
+        card.id = `l3-card-${item.id}`;
+        card.className = "row-card-status bg-white border-2 border-purple-200 rounded-xl p-3 flex items-center justify-between gap-2 shadow-sm";
+        card.innerHTML = `
+          <div class="flex items-center gap-2 font-bold text-sm sm:text-base text-slate-900">
+            <span class="text-2xl">${item.icon}</span>
+            <span>${item.text}</span>
+          </div>
+          <select onchange="l3Answers['${item.id}']=this.value" class="eng-select text-sm shrink-0">
+            <option value="">Select</option>
+            <option value="in" ${val === 'in' ? 'selected' : ''}>in</option>
+            <option value="on" ${val === 'on' ? 'selected' : ''}>on</option>
+            <option value="under" ${val === 'under' ? 'selected' : ''}>under</option>
+            <option value="near" ${val === 'near' ? 'selected' : ''}>near</option>
+          </select>
+        `;
+        grid.appendChild(card);
+      });
+      rowsContainer.appendChild(grid);
+    }
+
+    /* ----- LEVEL 6.4: SINGULAR & PLURAL ----- */
+    function renderLevel4() {
+      const set = LEVEL4_SETS[currentSetIndex % LEVEL4_SETS.length];
+      const rowsContainer = document.getElementById("rowsContainer");
+      rowsContainer.innerHTML = "";
+
+      const grid = document.createElement("div");
+      grid.className = "grid grid-cols-1 md:grid-cols-2 gap-2.5";
+
+      set.forEach(item => {
+        const val = l4Answers[item.id] || "";
+        const card = document.createElement("div");
+        card.id = `l4-card-${item.id}`;
+        card.className = "row-card-status bg-white border-2 border-amber-200 rounded-xl p-3 flex items-center justify-between gap-2 shadow-sm";
+        card.innerHTML = `
+          <div class="flex items-center gap-2 font-extrabold text-sm sm:text-base text-slate-900">
+            <span class="text-2xl">${item.icon}</span>
+            <span>One <strong>${item.singular}</strong> → Many</span>
+          </div>
+          <select onchange="l4Answers['${item.id}']=this.value" class="eng-select text-sm">
+            <option value="">Plural form</option>
+            ${item.options.map(opt => `<option value="${opt}" ${val === opt ? 'selected' : ''}>${opt}</option>`).join("")}
+          </select>
+        `;
+        grid.appendChild(card);
+      });
+      rowsContainer.appendChild(grid);
+    }
+
+    /* ----- LEVEL 6.5: OPPOSITES MATCHING ----- */
+    function renderLevel5() {
+      const set = LEVEL5_SETS[currentSetIndex % LEVEL5_SETS.length];
+      const rowsContainer = document.getElementById("rowsContainer");
+      rowsContainer.innerHTML = "";
+
+      const grid = document.createElement("div");
+      grid.className = "grid grid-cols-2 gap-4 max-w-2xl mx-auto";
+
+      const leftCol = document.createElement("div");
+      leftCol.className = "flex flex-col gap-2";
+      set.left.forEach(l => {
+        const linkedR = l5Links[l.id];
+        const linkedWord = linkedR ? (set.right.find(r => r.id === linkedR)?.word || "") : "";
+        const btn = document.createElement("div");
+        btn.id = `l5-left-${l.id}`;
+        btn.className = `match-node flex items-center justify-between ${l5SelectedLeft === l.id ? 'selected' : ''} ${linkedR ? 'linked' : ''}`;
+        btn.onclick = () => { l5SelectedLeft = (l5SelectedLeft === l.id) ? null : l.id; renderLevel5(); };
+        btn.innerHTML = `<span>${l.word}</span>${linkedWord ? `<span class="text-xs text-sky-700">↔ ${linkedWord}</span>` : ''}`;
+        leftCol.appendChild(btn);
+      });
+
+      const rightCol = document.createElement("div");
+      rightCol.className = "flex flex-col gap-2";
+      set.right.forEach(r => {
+        const isUsed = Object.values(l5Links).includes(r.id);
+        const btn = document.createElement("div");
+        btn.className = `match-node text-center ${isUsed ? 'linked' : ''}`;
+        btn.onclick = () => {
+          if (l5SelectedLeft) {
+            l5Links[l5SelectedLeft] = r.id;
+            l5SelectedLeft = null;
+            renderLevel5();
+          }
+        };
+        btn.textContent = r.word;
+        rightCol.appendChild(btn);
+      });
+
+      grid.appendChild(leftCol);
+      grid.appendChild(rightCol);
+      rowsContainer.appendChild(grid);
+    }
+
+    /* ----- LEVEL 6.6: ACTION VERBS / TENSES ----- */
+    function renderLevel6() {
+      const set = LEVEL6_SETS[currentSetIndex % LEVEL6_SETS.length];
+      const rowsContainer = document.getElementById("rowsContainer");
+      rowsContainer.innerHTML = "";
+
+      set.forEach(item => {
+        const val = l6Answers[item.id] || "";
+        const card = document.createElement("div");
+        card.id = `l6-card-${item.id}`;
+        card.className = "row-card-status bg-white border-2 border-emerald-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 shadow-sm";
+        card.innerHTML = `
+          <span class="font-bold text-sm sm:text-base text-slate-900">${item.text}</span>
+          <select onchange="l6Answers['${item.id}']=this.value" class="eng-select text-sm">
+            <option value="">Choose verb</option>
+            ${item.options.map(opt => `<option value="${opt}" ${val === opt ? 'selected' : ''}>${opt}</option>`).join("")}
+          </select>
+        `;
+        rowsContainer.appendChild(card);
+      });
+    }
+
+    /* ----- LEVEL 6.7: CONJUNCTIONS ----- */
+    function renderLevel7() {
+      const set = LEVEL7_SETS[currentSetIndex % LEVEL7_SETS.length];
+      const rowsContainer = document.getElementById("rowsContainer");
+      rowsContainer.innerHTML = "";
+
+      set.forEach(item => {
+        const val = l7Answers[item.id] || "";
+        const card = document.createElement("div");
+        card.id = `l7-card-${item.id}`;
+        card.className = "row-card-status bg-white border-2 border-orange-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 shadow-sm";
+        card.innerHTML = `
+          <span class="font-bold text-sm sm:text-base text-slate-900">${item.text}</span>
+          <select onchange="l7Answers['${item.id}']=this.value" class="eng-select text-sm">
+            <option value="">Conjunction</option>
+            ${item.options.map(opt => `<option value="${opt}" ${val === opt ? 'selected' : ''}>${opt}</option>`).join("")}
+          </select>
+        `;
+        rowsContainer.appendChild(card);
+      });
+    }
+
+    /* ----- LEVEL 6.8: COMPREHENSION MCQs ----- */
+    function renderLevel8() {
+      const set = LEVEL8_SETS[currentSetIndex % LEVEL8_SETS.length];
+      const rowsContainer = document.getElementById("rowsContainer");
+      rowsContainer.innerHTML = "";
+
+      const grid = document.createElement("div");
+      grid.className = "grid grid-cols-1 md:grid-cols-2 gap-2.5";
+
+      set.forEach(q => {
+        const selIdx = l8SelectedIdx[q.id];
+        const card = document.createElement("div");
+        card.id = `l8-card-${q.id}`;
+        card.className = "row-card-status bg-white border-2 border-indigo-200 rounded-xl p-3 space-y-2 shadow-sm";
+        card.innerHTML = `
+          <div class="font-extrabold text-xs sm:text-sm text-slate-900">${q.qEn}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${q.options.map((opt, idx) => `
+              <button
+                type="button"
+                onclick="l8SelectedIdx['${q.id}']=${idx}; renderLevel8();"
+                class="mcq-opt-btn text-xs sm:text-sm text-slate-800 ${selIdx === idx ? 'selected' : ''}"
+              >
+                (${String.fromCharCode(97 + idx)}) ${opt}
+              </button>
+            `).join("")}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      rowsContainer.appendChild(grid);
+    }
+
+    /* =====================================================================
+       6. EVALUATION (100% GATE) & AUTO-ADVANCE WITHOUT POP-UPS
+       ===================================================================== */
+    function clearCurrentSlots() {
+      if (currentLevel === 1) { l1Placements = {}; l1SelectedWordId = null; }
+      else if (currentLevel === 2) { l2Answers = {}; }
+      else if (currentLevel === 3) { l3Answers = {}; }
+      else if (currentLevel === 4) { l4Answers = {}; }
+      else if (currentLevel === 5) { l5Links = {}; l5SelectedLeft = null; }
+      else if (currentLevel === 6) { l6Answers = {}; }
+      else if (currentLevel === 7) { l7Answers = {}; }
+      else if (currentLevel === 8) { l8SelectedIdx = {}; }
+      renderCurrentLevel();
+    }
+
+    function evaluateCurrentLevel() {
+      let score = 0;
+      let maxScore = 4;
+
+      if (currentLevel === 1) {
+        const set = LEVEL1_SETS[currentSetIndex % LEVEL1_SETS.length];
+        maxScore = set.sentences.length;
+        set.sentences.forEach(s => {
+          const placed = set.wordBank.find(w => w.id === l1Placements[s.id]);
+          const slotEl = document.getElementById(`l1-slot-${s.id}`);
+          if (placed && placed.text === s.ans) {
+            score++;
+            if (slotEl) slotEl.classList.add("correct");
+          } else if (slotEl) {
+            slotEl.classList.add("incorrect");
+          }
+        });
+      } else if (currentLevel === 2) {
+        const set = LEVEL2_SETS[currentSetIndex % LEVEL2_SETS.length];
+        maxScore = set.length;
+        set.forEach(item => {
+          const card = document.getElementById(`l2-card-${item.id}`);
+          if ((l2Answers[item.id] || "") === item.ans) {
+            score++;
+            if (card) card.classList.add("correct");
+          } else if (card) {
+            card.classList.add("incorrect");
+          }
+        });
+      } else if (currentLevel === 3) {
+        const set = LEVEL3_SETS[currentSetIndex % LEVEL3_SETS.length];
+        maxScore = set.length;
+        set.forEach(item => {
+          const card = document.getElementById(`l3-card-${item.id}`);
+          if ((l3Answers[item.id] || "") === item.ans) {
+            score++;
+            if (card) card.classList.add("correct");
+          } else if (card) {
+            card.classList.add("incorrect");
+          }
+        });
+      } else if (currentLevel === 4) {
+        const set = LEVEL4_SETS[currentSetIndex % LEVEL4_SETS.length];
+        maxScore = set.length;
+        set.forEach(item => {
+          const card = document.getElementById(`l4-card-${item.id}`);
+          if ((l4Answers[item.id] || "") === item.plural) {
+            score++;
+            if (card) card.classList.add("correct");
+          } else if (card) {
+            card.classList.add("incorrect");
+          }
+        });
+      } else if (currentLevel === 5) {
+        const set = LEVEL5_SETS[currentSetIndex % LEVEL5_SETS.length];
+        maxScore = set.left.length;
+        set.left.forEach(l => {
+          const rObj = set.right.find(r => r.id === l5Links[l.id]);
+          const node = document.getElementById(`l5-left-${l.id}`);
+          if (rObj && rObj.key === l.key) {
+            score++;
+            if (node) node.classList.add("correct");
+          } else if (node) {
+            node.classList.add("incorrect");
+          }
+        });
+      } else if (currentLevel === 6) {
+        const set = LEVEL6_SETS[currentSetIndex % LEVEL6_SETS.length];
+        maxScore = set.length;
+        set.forEach(item => {
+          const card = document.getElementById(`l6-card-${item.id}`);
+          if ((l6Answers[item.id] || "") === item.ans) {
+            score++;
+            if (card) card.classList.add("correct");
+          } else if (card) {
+            card.classList.add("incorrect");
+          }
+        });
+      } else if (currentLevel === 7) {
+        const set = LEVEL7_SETS[currentSetIndex % LEVEL7_SETS.length];
+        maxScore = set.length;
+        set.forEach(item => {
+          const card = document.getElementById(`l7-card-${item.id}`);
+          if ((l7Answers[item.id] || "") === item.ans) {
+            score++;
+            if (card) card.classList.add("correct");
+          } else if (card) {
+            card.classList.add("incorrect");
+          }
+        });
+      } else if (currentLevel === 8) {
+        const set = LEVEL8_SETS[currentSetIndex % LEVEL8_SETS.length];
+        maxScore = set.length;
+        set.forEach(q => {
+          const card = document.getElementById(`l8-card-${q.id}`);
+          if (l8SelectedIdx[q.id] === q.correctIdx) {
+            score++;
+            if (card) card.classList.add("correct");
+          } else if (card) {
+            card.classList.add("incorrect");
+          }
+        });
+      }
+
+      return { score, maxScore };
+    }
+
+    function advanceAutomaticallyWithoutPopup() {
+      if (currentTrial < TRIALS_PER_LEVEL) {
+        currentTrial++;
+        currentSetIndex = currentTrial - 1;
+        clearCurrentSlots();
+        startLevelTimer();
+      } else if (currentLevel < TOTAL_LEVELS) {
+        currentLevel++;
+        currentTrial = 1;
+        currentSetIndex = 0;
+        clearCurrentSlots();
+        startLevelTimer();
+      } else {
+        const finalBox = document.getElementById("finalStatsBox");
+        if (finalBox) {
+          finalBox.innerHTML = `
+            <div>Student Code: ${LMS_CONTEXT.shortCode}</div>
+            <div>Game Code: ${LMS_CONTEXT.gameCode}</div>
+            <div>Total Score: ${totalGameScore} / ${totalGameMaxScore} (100%)</div>
+            <div>Total Trials Submitted: ${trialRecords.length}</div>
+          `;
+        }
+        const allModal = document.getElementById("allCompleteModal");
+        if (allModal) {
+          allModal.classList.remove("hidden");
+          allModal.classList.add("flex");
+        }
+      }
+    }
+
+    async function checkAnswers() {
+      if (isTrialSubmitted) return;
+
+      const { score, maxScore } = evaluateCurrentLevel();
+      const pct = maxScore > 0 ? Math.round((score / maxScore) * 100) : 0;
+      const fb = document.getElementById("feedbackBanner");
+
+      if (score < maxScore) {
+        playToneFeedback(false);
+        if (fb) {
+          fb.classList.remove("hidden");
+          fb.className = "mt-2.5 rounded-xl px-3 py-1.5 text-center font-bold text-xs sm:text-sm bg-rose-100 text-rose-900 border border-rose-300";
+          fb.textContent = `Score is ${score}/${maxScore} (${pct}%). 100% score is required to auto-advance from Trial ${currentTrial}/${TRIALS_PER_LEVEL}. Fix the red items and check again.`;
+        }
+        return;
+      }
+
+      isTrialSubmitted = true;
+
+      const elapsedSec = getElapsedSeconds();
+      const usedTimeStr = formatSecHMS(elapsedSec);
+      const now = new Date();
+      const submittedDate = formatShortDateDDMMMYY(now);
+      const submittedTime = formatHMSOnly(now);
+
+      totalGameScore += score;
+      totalGameMaxScore += maxScore;
+      document.getElementById("scoreCounter").textContent = `Score: ${totalGameScore}/${Math.max(36, totalGameMaxScore)}`;
+
+      playToneFeedback(true);
+
+      const screenshotBase64 = await captureFullScreenScreenshotBase64();
+      const screenshotFileName = `${LMS_CONTEXT.gameCode}_L${currentLevel}_T${currentTrial}_${LMS_CONTEXT.shortCode}_${Date.now()}.png`;
+
+      const recordPayload = {
+        action: "saveGameRecord",
+        folderId: AUDIO_DRIVE_FOLDER_ID,
+        gameCode: LMS_CONTEXT.gameCode,
+        levelTag: `Level${currentLevel}-E529-6.${currentLevel}`,
+        level: currentLevel,
+        trial: currentTrial,
+        score: score,
+        maxScore: maxScore,
+        elapsedSeconds: elapsedSec,
+        usedTime: usedTimeStr,
+        submittedDate: submittedDate,
+        submittedTime: submittedTime,
+        shortCode: LMS_CONTEXT.shortCode,
+        dbStuId: LMS_CONTEXT.dbStuId,
+        studentName: LMS_CONTEXT.studentName,
+        school: LMS_CONTEXT.school,
+        sessionId: LMS_CONTEXT.sessionId,
+        recordedAudioClips: savedPromptAudioMap,
+        screenshotFileName: screenshotFileName,
+        screenshotBase64: screenshotBase64
+      };
+
+      trialRecords.push(recordPayload);
+
+      const ltKey = `L${currentLevel}-T${currentTrial}`;
+      if (!preGameTrialHistory[LMS_CONTEXT.shortCode]) preGameTrialHistory[LMS_CONTEXT.shortCode] = {};
+      if (!preGameTrialHistory[LMS_CONTEXT.shortCode][ltKey]) preGameTrialHistory[LMS_CONTEXT.shortCode][ltKey] = [];
+      if (preGameTrialHistory[LMS_CONTEXT.shortCode][ltKey].length < 3) {
+        preGameTrialHistory[LMS_CONTEXT.shortCode][ltKey].push({
+          subIndex: preGameTrialHistory[LMS_CONTEXT.shortCode][ltKey].length + 1,
+          date: submittedDate,
+          time: submittedTime,
+          usedTime: usedTimeStr
+        });
+      }
+
+      fetch(GAS_WEBAPP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(recordPayload)
+      }).catch(() => {});
+
+      advanceAutomaticallyWithoutPopup();
+    }
+
+    function startTrial(trialNum) {
+      if (trialNum < 1 || trialNum > TRIALS_PER_LEVEL) return;
+      currentTrial = trialNum;
+      currentSetIndex = trialNum - 1;
+      clearCurrentSlots();
+      startLevelTimer();
+    }
+
+    function restartAllLevels() {
+      const allModal = document.getElementById("allCompleteModal");
+      if (allModal) {
+        allModal.classList.add("hidden");
+        allModal.classList.remove("flex");
+      }
+      currentLevel = 1;
+      currentTrial = 1;
+      currentSetIndex = 0;
+      totalGameScore = 0;
+      totalGameMaxScore = 0;
+      trialRecords = [];
+      clearCurrentSlots();
+      startLevelTimer();
+    }
+
+    /* =====================================================================
+       7. LEVEL SKIP PASSWORD ("DURAI")
+       ===================================================================== */
+    function openSkipLevelModal() {
+      const modal = document.getElementById("skipLevelModal");
+      const inp = document.getElementById("skipPasswordInput");
+      const err = document.getElementById("skipErrorMsg");
+      if (inp) inp.value = "";
+      if (err) err.classList.add("hidden");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        setTimeout(() => inp && inp.focus(), 50);
+      }
+    }
+
+    function closeSkipLevelModal() {
+      const modal = document.getElementById("skipLevelModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function verifyAndSkipLevel() {
+      const inp = document.getElementById("skipPasswordInput");
+      const err = document.getElementById("skipErrorMsg");
+      const pwd = String(inp ? inp.value : "").trim().toUpperCase();
+      if (pwd !== "DURAI") {
+        if (err) err.classList.remove("hidden");
+        return;
+      }
+      closeSkipLevelModal();
+      if (currentLevel < TOTAL_LEVELS) {
+        currentLevel++;
+        currentTrial = 1;
+        currentSetIndex = 0;
+        clearCurrentSlots();
+        startLevelTimer();
+      } else {
+        advanceAutomaticallyWithoutPopup();
+      }
+    }
+
+    /* =====================================================================
+       8. BOOTSTRAP ON PAGE LOAD
+       ===================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      renderCurrentLevel();
+      loadPreGameTrialStatus();
+    });
+  </script>
+</body>
+</html>
+
+
+
