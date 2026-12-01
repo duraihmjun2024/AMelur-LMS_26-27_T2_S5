@@ -1,774 +1,385 @@
-/** levels-data.js — Complete Data & Runtime State for 26-27_T2_S5_E529.html (English Term-2: 6.1 to 6.8) */
-
-const GAS_WEBAPP_URL = "https://https://script.google.com/macros/s/AKfycbyf6hAvsn_Xut58yBZjkjI94yojRGngyun718xQj5QU6PicdYT4q_mdx_9_-IGlgE2zHA/exec";
-const AUDIO_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
-
-const TOTAL_LEVELS = 8;
-const TRIALS_PER_LEVEL = 3;
-const GAME_SHORT_CODE = "E529";
-const GAME_DISPLAY_CODE = "T2_NovW3_E529";
-const SKIP_LEVEL_PASSWORD = "DURAI";
-
-const urlParams = new URLSearchParams(window.location.search);
-const studentShortCode = (urlParams.get("shortCode") || urlParams.get("studentId") || localStorage.getItem("amelur_t2_active_short_code") || "5B15").trim().toUpperCase().slice(0, 4);
-const dbStuId = urlParams.get("dbStuId") || studentShortCode;
-const studentName = urlParams.get("name") || "Student";
-const schoolName = urlParams.get("school") || "PUPS Anjalam Melur";
-const sessionId = urlParams.get("sessionId") || ("SES-" + Date.now());
-
-let currentMedium = "EN";
-let currentLevel = parseInt(urlParams.get("level"), 10) || 1;
-if (currentLevel < 1 || currentLevel > TOTAL_LEVELS) currentLevel = 1;
-let currentTrial = parseInt(urlParams.get("trialId"), 10) || 1;
-if (currentTrial < 1 || currentTrial > TRIALS_PER_LEVEL) currentTrial = 1;
-
-let currentSetIndex = currentTrial - 1;
-let totalScore = 0;
-let elapsedSeconds = 0;
-let timerInterval = null;
-
-let levelCompleted = [false, false, false, false, false, false, false, false];
-let trialScores = Array.from({ length: TOTAL_LEVELS }, () => [null, null, null]);
-let trialUsedSeconds = Array.from({ length: TOTAL_LEVELS }, () => [0, 0, 0]);
-let trialHistoryMap = {};
-
-let selectedWordId = null;
-let currentPlacements = {};
-let level2Answers = {};
-let level3Answers = {};
-let level4Answers = {};
-let level5Links = {};
-let level5SelLeft = null;
-let level6Answers = {};
-let level7Answers = {};
-let level8Answers = {};
-
-const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-
-function formatDateDDMMMYY(dInput) {
-  if (typeof dInput === "string") {
-    const clean = dInput.replace(/^'/, "").trim();
-    if (/^\d{2}[A-Z]{3}\d{2}$/i.test(clean)) return clean.toUpperCase();
-  }
-  const d = (dInput instanceof Date && !isNaN(dInput.getTime())) ? dInput : new Date(dInput || Date.now());
-  if (isNaN(d.getTime())) return "";
-  const dd = String(d.getDate()).padStart(2, "0");
-  const mmm = MONTHS_SHORT[d.getMonth()] || "JAN";
-  const yy = String(d.getFullYear()).slice(-2);
-  return `${dd}${mmm}${yy}`;
-}
-
-function formatTimeHHMMSS(raw) {
-  if (!raw) return "";
-  if (raw instanceof Date && !isNaN(raw.getTime())) {
-    return `${String(raw.getHours()).padStart(2, "0")}:${String(raw.getMinutes()).padStart(2, "0")}:${String(raw.getSeconds()).padStart(2, "0")}`;
-  }
-  const s = String(raw).replace(/^'/, "").trim();
-  const m = s.match(/(\d{1,2}):(\d{2}):(\d{2})/);
-  return m ? `${m[1].padStart(2, "0")}:${m[2]}:${m[3]}` : s;
-}
-
-function formatUsedTimeHHMMSS(sec) {
-  const s = Math.max(0, parseInt(sec, 10) || 0);
-  const hh = String(Math.floor(s / 3600)).padStart(2, "0");
-  const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
-  const ss = String(s % 60).padStart(2, "0");
-  return `${hh}:${mm}:${ss}`;
-}
-
-/* =====================================================================
-   LEVEL METADATA & BILINGUAL UI DICTIONARY (6.1 to 6.8)
-   ===================================================================== */
 const LEVEL_META = [
-  { code: "6.1", headerClass: "textbook-header-l1", titleKey: "title1", howKey: "how1", badgeText: "Std-5 English • Term-2 (6.1)" },
-  { code: "6.2", headerClass: "textbook-header-l2", titleKey: "title2", howKey: "how2", badgeText: "Std-5 English • Term-2 (6.2)" },
-  { code: "6.3", headerClass: "textbook-header-l3", titleKey: "title3", howKey: "how3", badgeText: "Std-5 English • Term-2 (6.3)" },
-  { code: "6.4", headerClass: "textbook-header-l4", titleKey: "title4", howKey: "how4", badgeText: "Std-5 English • Term-2 (6.4)" },
-  { code: "6.5", headerClass: "textbook-header-l5", titleKey: "title5", howKey: "how5", badgeText: "Std-5 English • Term-2 (6.5)" },
-  { code: "6.6", headerClass: "textbook-header-l6", titleKey: "title6", howKey: "how6", badgeText: "Std-5 English • Term-2 (6.6)" },
-  { code: "6.7", headerClass: "textbook-header-l7", titleKey: "title7", howKey: "how7", badgeText: "Std-5 English • Term-2 (6.7)" },
-  { code: "6.8", headerClass: "textbook-header-l8", titleKey: "title8", howKey: "how8", badgeText: "Std-5 English • Term-2 (6.8)" }
+  {
+    code: "6.1",
+    headerClass: "textbook-header-l1",
+    titleKey: "l1Title",
+    howKey: "l1How",
+    badgeText: "Std-5 English • Term-2 (Nov W3)"
+  },
+  {
+    code: "6.2",
+    headerClass: "textbook-header-l2",
+    titleKey: "l2Title",
+    howKey: "l2How",
+    badgeText: "Activity 6.2 • Word Choice"
+  },
+  {
+    code: "6.3",
+    headerClass: "textbook-header-l3",
+    titleKey: "l3Title",
+    howKey: "l3How",
+    badgeText: "Activity 6.3 • Reading Passage"
+  },
+  {
+    code: "6.4",
+    headerClass: "textbook-header-l4",
+    titleKey: "l4Title",
+    howKey: "l4How",
+    badgeText: "Activity 6.4 • Grammar & Usage"
+  },
+  {
+    code: "6.5",
+    headerClass: "textbook-header-l5",
+    titleKey: "l5Title",
+    howKey: "l5How",
+    badgeText: "Activity 6.5 • Match the Following"
+  },
+  {
+    code: "6.6",
+    headerClass: "textbook-header-l6",
+    titleKey: "l6Title",
+    howKey: "l6How",
+    badgeText: "Activity 6.6 • Sentence Practice"
+  },
+  {
+    code: "6.7",
+    headerClass: "textbook-header-l7",
+    titleKey: "l7Title",
+    howKey: "l7How",
+    badgeText: "Activity 6.7 • Vocabulary Fill-ups"
+  },
+  {
+    code: "6.8",
+    headerClass: "textbook-header-l8",
+    titleKey: "l8Title",
+    howKey: "l8How",
+    badgeText: "Activity 6.8 • Comprehension Check"
+  }
 ];
 
-const UI_TEXT = {
-  EN: {
-    title1: "Read the travel diary and fill in the blanks with suitable words.",
-    how1: (t) => `How to Play (Trial ${t}/3): Drag or tap a word card into each blank and score 100% to auto-advance.`,
-    title2: "Choose the correct homophone for each sentence.",
-    how2: (t) => `How to Play (Trial ${t}/3): Select the right homophone from the dropdown for every sentence.`,
-    title3: "Complete the sentences using the correct past continuous tense.",
-    how3: (t) => `How to Play (Trial ${t}/3): Pick was/were + verb-ing for each blank and score 100%.`,
-    title4: "Choose the correct compound word.",
-    how4: (t) => `How to Play (Trial ${t}/3): Select the meaningful compound word for each clue.`,
-    title5: "Match the words with their meanings.",
-    how5: (t) => `How to Play (Trial ${t}/3): Tap a word on the left, then tap its meaning on the right.`,
-    title6: "Fill in the blanks with suitable prepositions.",
-    how6: (t) => `How to Play (Trial ${t}/3): Choose the correct preposition (in, on, under, beside, over) for each sentence.`,
-    title7: "Identify the correct rhyming word.",
-    how7: (t) => `How to Play (Trial ${t}/3): Pick the word that rhymes with the given poem word.`,
-    title8: "Read and choose the correct answer.",
-    how8: (t) => `How to Play (Trial ${t}/3): Tap the best option for each question to finish Level 6.8.`,
-    trialPassed: (lvl, trl) => `Great job! Level ${lvl} Trial ${trl} passed with 100%! Advancing...`,
-    need100: (sc, mx) => `You scored ${sc}/${mx}. 100% is required to advance. Fix the red items and check again!`
-  },
-  TA: {
-    title1: "பயணக் குறிப்பைப் படித்துப் பொருத்தமான சொற்களால் கோடிட்ட இடங்களை நிரப்புக.",
-    how1: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): சொல் அட்டையை இழுத்து அல்லது தொட்டு கோடிட்ட இடத்தில் வைக்கவும்.`,
-    title2: "சரியான ஒலிப்புச் சொல்லைத் (Homophone) தேர்ந்தெடுக்கவும்.",
-    how2: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): ஒவ்வொரு வாக்கியத்திற்கும் சரியான சொல்லைத் தேர்ந்தெடுக்கவும்.`,
-    title3: "சரியான இறந்தகாலத் தொடர் வினையைத் (Past Continuous) தேர்ந்தெடுக்கவும்.",
-    how3: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): சரியான வினைச்சொல்லைத் தேர்ந்தெடுத்து 100% மதிப்பெண் பெறுக.`,
-    title4: "சரியான கூட்டுச் சொல்லைத் (Compound Word) தேர்ந்தெடுக்கவும்.",
-    how4: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): குறிப்புக்கு ஏற்ற கூட்டுச் சொல்லைத் தேர்ந்தெடுக்கவும்.`,
-    title5: "சொற்களை அவற்றின் பொருளுடன் பொருத்துக.",
-    how5: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): இடதுபுறச் சொல்லைத் தொட்டு வலதுபுறப் பொருளுடன் இணைக்கவும்.`,
-    title6: "சரியான முன்னிடைச் சொற்களைத் (Prepositions) தேர்ந்தெடுக்கவும்.",
-    how6: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): ஒவ்வொரு வாக்கியத்திற்கும் சரியான முன்னிடைச் சொல்லைத் தேர்ந்தெடுக்கவும்.`,
-    title7: "சரியான எதுகைச் சொல்லைத் (Rhyming Word) தேர்ந்தெடுக்கவும்.",
-    how7: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): கொடுக்கப்பட்ட சொல்லுக்கு ஏற்ற எதுகைச் சொல்லைத் தேர்ந்தெடுக்கவும்.`,
-    title8: "படித்துச் சரியான விடையைத் தேர்ந்தெடுக்கவும்.",
-    how8: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): ஒவ்வொரு வினாவிற்கும் சரியான விடையைத் தொடவும்.`,
-    trialPassed: (lvl, trl) => `மிக நன்று! நிலை ${lvl} முயற்சி ${trl} 100% வெற்றி! அடுத்த நிலைக்குச் செல்கிறது...`,
-    need100: (sc, mx) => `உங்கள் மதிப்பெண் ${sc}/${mx}. அடுத்த நிலைக்குச் செல்ல 100% தேவை. சிவப்பு நிற விடைகளைச் சரிசெய்யவும்!`
-  }
-};
-
-function getUiText() {
-  return UI_TEXT[currentMedium] || UI_TEXT.EN;
-}
-
-/* =====================================================================
-   LEVEL 6.1 TO 6.8 DATA SETS (3 SETS EACH FOR 3 TRIALS)
-   ===================================================================== */
 const LEVEL1_SETS = [
   {
-    title: "Priya's Village Fair Travel Diary — Day 1",
-    fullReadText: "We saw a huge crowd near the temple gate. An archer held a wooden bow. The cook poured golden oil into the pan. A farmer carried a green gourd. Grandpa walked with his bamboo stick.",
+    title: "Priya's Diary — The Car Festival",
+    fullReadText: "Today I went to the car festival with my parents. There was a huge crowd near the temple. I bought a bow and an arrow and a bottle of oil. My brother carried a green gourd and grandfather walked with a wooden walking stick.",
     wordBank: [
       { id: "w1", text: "crowd", isDistractor: false },
-      { id: "w2", text: "bow", isDistractor: false },
+      { id: "w2", text: "a bow and an arrow", isDistractor: false },
       { id: "w3", text: "oil", isDistractor: false },
       { id: "w4", text: "gourd", isDistractor: false },
-      { id: "w5", text: "stick", isDistractor: false },
-      { id: "d1", text: "cloud", isDistractor: true },
-      { id: "d2", text: "stone", isDistractor: true }
+      { id: "w5", text: "walking stick", isDistractor: false },
+      { id: "w6", text: "umbrella", isDistractor: true },
+      { id: "w7", text: "basket", isDistractor: true }
     ],
     sentences: [
-      { id: "s1", pre: "We saw a huge", ans: "crowd", clue: "crowd", post: "near the temple gate." },
-      { id: "s2", pre: "An archer held a wooden", ans: "bow", clue: "bow", post: "at the show." },
-      { id: "s3", pre: "The cook poured golden", ans: "oil", clue: "oil", post: "into the hot pan." },
-      { id: "s4", pre: "A farmer carried a fresh green", ans: "gourd", clue: "gourd", post: "in his basket." },
-      { id: "s5", pre: "Grandpa walked slowly with his", ans: "stick", clue: "stick", post: "along the path." }
+      {
+        id: "l1s1",
+        pre: "There was a huge ",
+        clue: "crowd",
+        post: " gathered near the temple car.",
+        ans: "crowd",
+        speakText: "There was a huge crowd gathered near the temple car."
+      },
+      {
+        id: "l1s2",
+        pre: "I bought ",
+        clue: "arrow",
+        post: " at the fair stall.",
+        ans: "a bow and an arrow",
+        speakText: "I bought a bow and an arrow at the fair stall."
+      },
+      {
+        id: "l1s3",
+        pre: "Mother poured lamp ",
+        clue: "oil",
+        post: " into a small brass vessel.",
+        ans: "oil",
+        speakText: "Mother poured lamp oil into a small brass vessel."
+      },
+      {
+        id: "l1s4",
+        pre: "Father picked a fresh green ",
+        clue: "gourd",
+        post: " from the vegetable shop.",
+        ans: "gourd",
+        speakText: "Father picked a fresh green gourd from the vegetable shop."
+      },
+      {
+        id: "l1s5",
+        pre: "Grandfather held his sturdy ",
+        clue: "stick",
+        post: " while walking along the street.",
+        ans: "walking stick",
+        speakText: "Grandfather held his sturdy walking stick while walking along the street."
+      }
     ]
   },
   {
-    title: "Priya's Harvest Festival Diary — Day 2",
-    fullReadText: "Grandpa leaned on his strong stick. A big crowd cheered for the dancers. Mother kept cooking oil in a jar. Little Ravi aimed his toy bow. Aunt bought a bottle gourd from the stall.",
+    title: "Priya's Diary — Fair Stall Visit (Trial 2)",
+    fullReadText: "At the festival fair, a happy crowd cheered loudly. Priya held a bow and an arrow, while lamps burned brightly with oil. A fresh gourd lay in the basket and grandfather leaned on his walking stick.",
     wordBank: [
-      { id: "w1", text: "stick", isDistractor: false },
-      { id: "w2", text: "crowd", isDistractor: false },
-      { id: "w3", text: "oil", isDistractor: false },
-      { id: "w4", text: "bow", isDistractor: false },
-      { id: "w5", text: "gourd", isDistractor: false },
-      { id: "d1", text: "brick", isDistractor: true },
-      { id: "d2", text: "boat", isDistractor: true }
+      { id: "t2w1", text: "crowd", isDistractor: false },
+      { id: "t2w2", text: "a bow and an arrow", isDistractor: false },
+      { id: "t2w3", text: "oil", isDistractor: false },
+      { id: "t2w4", text: "gourd", isDistractor: false },
+      { id: "t2w5", text: "walking stick", isDistractor: false },
+      { id: "t2w6", text: "lantern", isDistractor: true },
+      { id: "t2w7", text: "blanket", isDistractor: true }
     ],
     sentences: [
-      { id: "s1", pre: "Grandpa leaned on his strong", ans: "stick", clue: "stick", post: "while watching the parade." },
-      { id: "s2", pre: "A happy", ans: "crowd", clue: "crowd", post: "cheered for the folk dancers." },
-      { id: "s3", pre: "Mother kept pure", ans: "oil", clue: "oil", post: "in a small brass jar." },
-      { id: "s4", pre: "Little Ravi aimed his toy", ans: "bow", clue: "bow", post: "at the paper target." },
-      { id: "s5", pre: "Aunt bought a large", ans: "gourd", clue: "gourd", post: "from the vegetable stall." }
+      {
+        id: "t2l1s1",
+        pre: "A cheerful ",
+        clue: "crowd",
+        post: " watched the festival procession.",
+        ans: "crowd",
+        speakText: "A cheerful crowd watched the festival procession."
+      },
+      {
+        id: "t2l1s2",
+        pre: "Priya showed ",
+        clue: "arrow",
+        post: " to her little brother.",
+        ans: "a bow and an arrow",
+        speakText: "Priya showed a bow and an arrow to her little brother."
+      },
+      {
+        id: "t2l1s3",
+        pre: "The clay lamps were filled with ",
+        clue: "oil",
+        post: " before dusk.",
+        ans: "oil",
+        speakText: "The clay lamps were filled with oil before dusk."
+      },
+      {
+        id: "t2l1s4",
+        pre: "A round ",
+        clue: "gourd",
+        post: " was kept beside the tomatoes.",
+        ans: "gourd",
+        speakText: "A round gourd was kept beside the tomatoes."
+      },
+      {
+        id: "t2l1s5",
+        pre: "Grandfather walked slowly with his ",
+        clue: "stick",
+        post: " near the shade tree.",
+        ans: "walking stick",
+        speakText: "Grandfather walked slowly with his walking stick near the shade tree."
+      }
     ]
   },
   {
-    title: "Priya's Return Journey Diary — Day 3",
-    fullReadText: "We packed a sweet gourd for dinner. Father lit a lamp with sesame oil. A cheerful crowd waved goodbye. The guard carried a long stick. A rainbow shaped like a bow shone in the sky.",
+    title: "Priya's Diary — Returning Home (Trial 3)",
+    fullReadText: "Before leaving the festival ground, the crowd slowly thinned. Priya packed a bow and an arrow, carried a bottle of oil, took a gourd home, and grandfather used his walking stick.",
     wordBank: [
-      { id: "w1", text: "gourd", isDistractor: false },
-      { id: "w2", text: "oil", isDistractor: false },
-      { id: "w3", text: "crowd", isDistractor: false },
-      { id: "w4", text: "stick", isDistractor: false },
-      { id: "w5", text: "bow", isDistractor: false },
-      { id: "d1", text: "crown", isDistractor: true },
-      { id: "d2", text: "soil", isDistractor: true }
+      { id: "t3w1", text: "crowd", isDistractor: false },
+      { id: "t3w2", text: "a bow and an arrow", isDistractor: false },
+      { id: "t3w3", text: "oil", isDistractor: false },
+      { id: "t3w4", text: "gourd", isDistractor: false },
+      { id: "t3w5", text: "walking stick", isDistractor: false },
+      { id: "t3w6", text: "kite", isDistractor: true },
+      { id: "t3w7", text: "pillow", isDistractor: true }
     ],
     sentences: [
-      { id: "s1", pre: "We packed a fresh", ans: "gourd", clue: "gourd", post: "for our evening dinner." },
-      { id: "s2", pre: "Father lit the lamp with sesame", ans: "oil", clue: "oil", post: "before sunset." },
-      { id: "s3", pre: "A cheerful", ans: "crowd", clue: "crowd", post: "waved goodbye at the bus stop." },
-      { id: "s4", pre: "The watchman carried a long", ans: "stick", clue: "stick", post: "on his night round." },
-      { id: "s5", pre: "A bright rainbow shaped like a", ans: "bow", clue: "bow", post: "appeared after the rain." }
+      {
+        id: "t3l1s1",
+        pre: "The evening ",
+        clue: "crowd",
+        post: " began heading toward the bus stop.",
+        ans: "crowd",
+        speakText: "The evening crowd began heading toward the bus stop."
+      },
+      {
+        id: "t3l1s2",
+        pre: "She kept ",
+        clue: "arrow",
+        post: " safely in her cloth bag.",
+        ans: "a bow and an arrow",
+        speakText: "She kept a bow and an arrow safely in her cloth bag."
+      },
+      {
+        id: "t3l1s3",
+        pre: "We bought extra ",
+        clue: "oil",
+        post: " for the evening lamps.",
+        ans: "oil",
+        speakText: "We bought extra oil for the evening lamps."
+      },
+      {
+        id: "t3l1s4",
+        pre: "Mother cooked soup with the tender ",
+        clue: "gourd",
+        post: " at night.",
+        ans: "gourd",
+        speakText: "Mother cooked soup with the tender gourd at night."
+      },
+      {
+        id: "t3l1s5",
+        pre: "Grandfather rested his ",
+        clue: "stick",
+        post: " beside the front door.",
+        ans: "walking stick",
+        speakText: "Grandfather rested his walking stick beside the front door."
+      }
     ]
   }
 ];
 
 const LEVEL2_SETS = [
   [
-    { id: "h1", pre: "The", opts: ["sun", "son"], post: "rises brightly in the east.", ans: "sun" },
-    { id: "h2", pre: "Please", opts: ["write", "right"], post: "your name neatly in the notebook.", ans: "write" },
-    { id: "h3", pre: "We can", opts: ["sea", "see"], post: "many colourful birds in the park.", ans: "see" },
-    { id: "h4", pre: "The wind", opts: ["blue", "blew"], post: "the dry leaves across the yard.", ans: "blew" }
+    { id: "l2_1", prompt: "The sky was ____ and bright in the morning.", options: ["clear", "heavy", "noisy"], ans: "clear" },
+    { id: "l2_2", prompt: "Birds ____ sweet songs in the garden.", options: ["sang", "wrote", "built"], ans: "sang" },
+    { id: "l2_3", prompt: "We ____ water before going out to play.", options: ["drank", "drew", "slept"], ans: "drank" },
+    { id: "l2_4", prompt: "The train arrived ____ on the platform.", options: ["early", "loudly", "sweetly"], ans: "early" },
+    { id: "l2_5", prompt: "Please ____ your books neatly in your bag.", options: ["pack", "dig", "melt"], ans: "pack" }
   ],
   [
-    { id: "h1", pre: "She bought", opts: ["two", "too"], post: "apples from the fruit shop.", ans: "two" },
-    { id: "h2", pre: "Did you", opts: ["here", "hear"], post: "the sweet song of the cuckoo?", ans: "hear" },
-    { id: "h3", pre: "A", opts: ["hare", "hair"], post: "runs very fast in the forest.", ans: "hare" },
-    { id: "h4", pre: "The ship sailed across the deep", opts: ["sea", "see"], post: ".", ans: "sea" }
+    { id: "l2_2_1", prompt: "The breeze felt ____ under the banyan tree.", options: ["cool", "sharp", "sour"], ans: "cool" },
+    { id: "l2_2_2", prompt: "Meena ____ a neat picture of a lotus.", options: ["drew", "ate", "flew"], ans: "drew" },
+    { id: "l2_2_3", prompt: "Farmers ____ rice in the green fields.", options: ["grow", "read", "wash"], ans: "grow" },
+    { id: "l2_2_4", prompt: "The children ran ____ across the playground.", options: ["quickly", "sadly", "silently"], ans: "quickly" },
+    { id: "l2_2_5", prompt: "Always ____ your hands before eating.", options: ["wash", "throw", "hide"], ans: "wash" }
   ],
   [
-    { id: "h1", pre: "Turn", opts: ["right", "write"], post: "near the school library.", ans: "right" },
-    { id: "h2", pre: "My", opts: ["son", "sun"], post: "won first prize in the race.", ans: "son" },
-    { id: "h3", pre: "He wore a", opts: ["blue", "blew"], post: "shirt on Monday.", ans: "blue" },
-    { id: "h4", pre: "Come", opts: ["here", "hear"], post: "and sit beside me.", ans: "here" }
+    { id: "l2_3_1", prompt: "The mango tasted ____ and juicy.", options: ["sweet", "cold", "hard"], ans: "sweet" },
+    { id: "l2_3_2", prompt: "Raju ____ his bicycle to school every day.", options: ["rode", "baked", "sewed"], ans: "rode" },
+    { id: "l2_3_3", prompt: "Stars ____ brightly at night.", options: ["shine", "sink", "drop"], ans: "shine" },
+    { id: "l2_3_4", prompt: "The teacher spoke ____ to the class.", options: ["kindly", "angrily", "roughly"], ans: "kindly" },
+    { id: "l2_3_5", prompt: "Please ____ the door gently behind you.", options: ["close", "break", "tear"], ans: "close" }
   ]
+];
+
+const LEVEL3_PASSAGES = [
+  "Usha wakes up early every morning to practise running on the school track. Her coach gives her tips on breathing and posture. Usha dreams of becoming a fast athlete and winning medals for her village.",
+  "Every evening, Usha runs laps around the ground with her friends. She eats fruits, nuts, and home-cooked meals to stay strong. Her parents cheer for her whenever she takes part in sports meets.",
+  "Hard work and daily practice help Usha improve her speed every week. Even when she feels tired, she does not give up. Usha knows steady effort will bring her closer to her goal as an athlete."
 ];
 
 const LEVEL3_SETS = [
   [
-    { id: "pc1", pre: "Arun", opts: ["was reading", "were reading"], post: "a storybook yesterday evening.", ans: "was reading" },
-    { id: "pc2", pre: "The children", opts: ["was playing", "were playing"], post: "football in the ground.", ans: "were playing" },
-    { id: "pc3", pre: "Mother", opts: ["was cooking", "were cooking"], post: "dinner when I reached home.", ans: "was cooking" },
-    { id: "pc4", pre: "Birds", opts: ["was flying", "were flying"], post: "back to their nests at dusk.", ans: "were flying" }
+    { id: "l3_1", prompt: "When does Usha wake up to practise running?", options: ["Early in the morning", "Late at night", "Only on Sundays"], ans: "Early in the morning" },
+    { id: "l3_2", prompt: "Who helps Usha with breathing and posture?", options: ["Her coach", "The shopkeeper", "A postman"], ans: "Her coach" },
+    { id: "l3_3", prompt: "What does Usha aim to become?", options: ["A fast athlete", "A painter", "A tailor"], ans: "A fast athlete" },
+    { id: "l3_4", prompt: "Where does Usha practise running?", options: ["On the school track", "Inside a cinema", "On a boat"], ans: "On the school track" }
   ],
   [
-    { id: "pc1", pre: "I", opts: ["was watering", "were watering"], post: "the plants in the morning.", ans: "was watering" },
-    { id: "pc2", pre: "They", opts: ["was singing", "were singing"], post: "a welcome song on stage.", ans: "were singing" },
-    { id: "pc3", pre: "Meena", opts: ["was drawing", "were drawing"], post: "a peacock in her art book.", ans: "was drawing" },
-    { id: "pc4", pre: "We", opts: ["was cleaning", "were cleaning"], post: "our classroom together.", ans: "were cleaning" }
+    { id: "l3_2_1", prompt: "What does Usha eat to stay strong?", options: ["Fruits, nuts, and home-cooked meals", "Only ice cream", "Only candies"], ans: "Fruits, nuts, and home-cooked meals" },
+    { id: "l3_2_2", prompt: "When does Usha run laps with her friends?", options: ["Every evening", "At midnight", "During heavy rain"], ans: "Every evening" },
+    { id: "l3_2_3", prompt: "Who cheers for Usha at sports meets?", options: ["Her parents", "Strangers on a train", "Nobody"], ans: "Her parents" },
+    { id: "l3_2_4", prompt: "What does Usha run around on the ground?", options: ["Laps", "Cars", "Rivers"], ans: "Laps" }
   ],
   [
-    { id: "pc1", pre: "The farmer", opts: ["was ploughing", "were ploughing"], post: "the field early in the morning.", ans: "was ploughing" },
-    { id: "pc2", pre: "You", opts: ["was helping", "were helping"], post: "your friend with homework.", ans: "were helping" },
-    { id: "pc3", pre: "It", opts: ["was raining", "were raining"], post: "heavily last night.", ans: "was raining" },
-    { id: "pc4", pre: "The girls", opts: ["was dancing", "were dancing"], post: "gracefully at the festival.", ans: "were dancing" }
+    { id: "l3_3_1", prompt: "What helps Usha improve her speed every week?", options: ["Hard work and daily practice", "Skipping sleep", "Staying indoors all day"], ans: "Hard work and daily practice" },
+    { id: "l3_3_2", prompt: "What does Usha do when she feels tired?", options: ["She does not give up", "She quits running", "She hides her shoes"], ans: "She does not give up" },
+    { id: "l3_3_3", prompt: "What brings Usha closer to her goal?", options: ["Steady effort", "Laziness", "Guessing"], ans: "Steady effort" },
+    { id: "l3_3_4", prompt: "How does Usha's speed change over time?", options: ["It improves every week", "It stops completely", "It disappears"], ans: "It improves every week" }
   ]
 ];
 
 const LEVEL4_SETS = [
   [
-    { id: "cw1", clue: "rain + bow =", opts: ["rainbow", "raincoat", "raindrop"], ans: "rainbow" },
-    { id: "cw2", clue: "sun + flower =", opts: ["sunlight", "sunflower", "sunset"], ans: "sunflower" },
-    { id: "cw3", clue: "foot + ball =", opts: ["football", "footpath", "footprint"], ans: "football" },
-    { id: "cw4", clue: "butter + fly =", opts: ["buttermilk", "butterfly", "buttercup"], ans: "butterfly" }
+    { id: "l4_1", prompt: "She ____ a story book yesterday.", options: ["read", "reads", "reading"], ans: "read" },
+    { id: "l4_2", prompt: "They ____ playing cricket in the park.", options: ["are", "is", "am"], ans: "are" },
+    { id: "l4_3", prompt: "I ____ an apple in my bag.", options: ["have", "has", "having"], ans: "have" },
+    { id: "l4_4", prompt: "The sun ____ in the east.", options: ["rises", "rise", "rising"], ans: "rises" }
   ],
   [
-    { id: "cw1", clue: "book + shelf =", opts: ["bookmark", "bookshelf", "bookshop"], ans: "bookshelf" },
-    { id: "cw2", clue: "star + fish =", opts: ["starlight", "starfish", "stardust"], ans: "starfish" },
-    { id: "cw3", clue: "honey + bee =", opts: ["honeycomb", "honeybee", "honeymoon"], ans: "honeybee" },
-    { id: "cw4", clue: "class + room =", opts: ["classmate", "classroom", "classwork"], ans: "classroom" }
+    { id: "l4_2_1", prompt: "We ____ to the library last Friday.", options: ["went", "go", "going"], ans: "went" },
+    { id: "l4_2_2", prompt: "He ____ a new blue shirt.", options: ["has", "have", "having"], ans: "has" },
+    { id: "l4_2_3", prompt: "The dog ____ loudly at the gate.", options: ["barked", "bark", "barking"], ans: "barked" },
+    { id: "l4_2_4", prompt: "My sister ____ music every evening.", options: ["learns", "learn", "learning"], ans: "learns" }
   ],
   [
-    { id: "cw1", clue: "moon + light =", opts: ["moonlight", "moonwalk", "moonbeam"], ans: "moonlight" },
-    { id: "cw2", clue: "water + melon =", opts: ["waterfall", "watermelon", "waterproof"], ans: "watermelon" },
-    { id: "cw3", clue: "black + board =", opts: ["blackboard", "blackberry", "blackbird"], ans: "blackboard" },
-    { id: "cw4", clue: "tooth + brush =", opts: ["toothpaste", "toothbrush", "toothache"], ans: "toothbrush" }
+    { id: "l4_3_1", prompt: "Birds ____ south in winter.", options: ["fly", "flies", "flying"], ans: "fly" },
+    { id: "l4_3_2", prompt: "The baby ____ peacefully.", options: ["slept", "sleep", "sleeping"], ans: "slept" },
+    { id: "l4_3_3", prompt: "You ____ very good at drawing.", options: ["are", "is", "am"], ans: "are" },
+    { id: "l4_3_4", prompt: "Grandmother ____ us folk tales.", options: ["tells", "tell", "telling"], ans: "tells" }
   ]
 ];
 
 const LEVEL5_SETS = [
   [
-    { id: "m1", left: "Courage", right: "Bravery", key: "k1" },
-    { id: "m2", left: "Harvest", right: "Gathering crops", key: "k2" },
-    { id: "m3", left: "Voyage", right: "Long sea journey", key: "k3" },
-    { id: "m4", left: "Ancient", right: "Very old", key: "k4" }
+    { id: "l5_1", left: "Doctor", right: "Treats patients" },
+    { id: "l5_2", left: "Teacher", right: "Guides students" },
+    { id: "l5_3", left: "Farmer", right: "Grows crops" },
+    { id: "l5_4", left: "Cobbler", right: "Mends shoes" }
   ],
   [
-    { id: "m1", left: "Generous", right: "Kind and giving", key: "k1" },
-    { id: "m2", left: "Whisper", right: "Speak very softly", key: "k2" },
-    { id: "m3", left: "Glimmer", right: "Shine faintly", key: "k3" },
-    { id: "m4", left: "Triumph", right: "Great victory", key: "k4" }
+    { id: "l5_2_1", left: "Potter", right: "Shapes clay pots" },
+    { id: "l5_2_2", left: "Carpenter", right: "Makes wooden furniture" },
+    { id: "l5_2_3", left: "Baker", right: "Bakes bread and cakes" },
+    { id: "l5_2_4", left: "Gardener", right: "Cares for plants" }
   ],
   [
-    { id: "m1", left: "Curious", right: "Eager to know", key: "k1" },
-    { id: "m2", left: "Shelter", right: "Safe place to stay", key: "k2" },
-    { id: "m3", left: "Swift", right: "Moving very fast", key: "k3" },
-    { id: "m4", left: "Gratitude", right: "Thankfulness", key: "k4" }
+    { id: "l5_3_1", left: "Pilot", right: "Flies aeroplanes" },
+    { id: "l5_3_2", left: "Librarian", right: "Organises books" },
+    { id: "l5_3_3", left: "Tailor", right: "Stitches clothes" },
+    { id: "l5_3_4", left: "Nurse", right: "Cares for the sick" }
   ]
 ];
 
 const LEVEL6_SETS = [
   [
-    { id: "p1", pre: "The cat is sleeping", opts: ["under", "over", "into"], post: "the wooden table.", ans: "under" },
-    { id: "p2", pre: "The books are kept", opts: ["on", "under", "between"], post: "the desk.", ans: "on" },
-    { id: "p3", pre: "Fish live", opts: ["in", "on", "above"], post: "water.", ans: "in" },
-    { id: "p4", pre: "The bird flew", opts: ["over", "under", "inside"], post: "the tall tree.", ans: "over" }
+    { id: "l6_1", prompt: "Opposite of 'hot' is ____.", options: ["cold", "tall", "fast"], ans: "cold" },
+    { id: "l6_2", prompt: "Opposite of 'tall' is ____.", options: ["short", "wide", "clean"], ans: "short" },
+    { id: "l6_3", prompt: "Opposite of 'happy' is ____.", options: ["sad", "loud", "rich"], ans: "sad" },
+    { id: "l6_4", prompt: "Opposite of 'clean' is ____.", options: ["dirty", "soft", "light"], ans: "dirty" }
   ],
   [
-    { id: "p1", pre: "Ravi sat", opts: ["beside", "under", "into"], post: "his best friend.", ans: "beside" },
-    { id: "p2", pre: "The pencils are", opts: ["in", "over", "above"], post: "the pencil box.", ans: "in" },
-    { id: "p3", pre: "A clock hangs", opts: ["on", "under", "into"], post: "the classroom wall.", ans: "on" },
-    { id: "p4", pre: "The ball rolled", opts: ["under", "above", "over"], post: "the chair.", ans: "under" }
+    { id: "l6_2_1", prompt: "Opposite of 'fast' is ____.", options: ["slow", "bright", "full"], ans: "slow" },
+    { id: "l6_2_2", prompt: "Opposite of 'full' is ____.", options: ["empty", "heavy", "sharp"], ans: "empty" },
+    { id: "l6_2_3", prompt: "Opposite of 'heavy' is ____.", options: ["light", "deep", "warm"], ans: "light" },
+    { id: "l6_2_4", prompt: "Opposite of 'day' is ____.", options: ["night", "morning", "noon"], ans: "night" }
   ],
   [
-    { id: "p1", pre: "The bridge is built", opts: ["across", "under", "into"], post: "the river.", ans: "across" },
-    { id: "p2", pre: "Apples are", opts: ["in", "on", "over"], post: "the basket.", ans: "in" },
-    { id: "p3", pre: "The lamp is", opts: ["on", "under", "into"], post: "the study table.", ans: "on" },
-    { id: "p4", pre: "The dog hid", opts: ["behind", "over", "above"], post: "the door.", ans: "behind" }
+    { id: "l6_3_1", prompt: "Opposite of 'open' is ____.", options: ["closed", "high", "sweet"], ans: "closed" },
+    { id: "l6_3_2", prompt: "Opposite of 'strong' is ____.", options: ["weak", "young", "clear"], ans: "weak" },
+    { id: "l6_3_3", prompt: "Opposite of 'inside' is ____.", options: ["outside", "above", "under"], ans: "outside" },
+    { id: "l6_3_4", prompt: "Opposite of 'win' is ____.", options: ["lose", "jump", "sing"], ans: "lose" }
   ]
 ];
 
 const LEVEL7_SETS = [
   [
-    { id: "r1", word: "Light", opts: ["Bright", "Late", "Look"], ans: "Bright" },
-    { id: "r2", word: "Tree", opts: ["Free", "Try", "True"], ans: "Free" },
-    { id: "r3", word: "Rain", opts: ["Train", "Run", "Ring"], ans: "Train" },
-    { id: "r4", word: "Song", opts: ["Long", "Sing", "Sun"], ans: "Long" }
+    { id: "l7_1", prompt: "A group of cows is called a ____.", options: ["herd", "flock", "swarm"], ans: "herd" },
+    { id: "l7_2", prompt: "A group of birds flying together is a ____.", options: ["flock", "bunch", "pack"], ans: "flock" },
+    { id: "l7_3", prompt: "A bunch of ____ on the table.", options: ["keys", "clouds", "rivers"], ans: "keys" },
+    { id: "l7_4", prompt: "A slice of ____ for breakfast.", options: ["bread", "stone", "iron"], ans: "bread" }
   ],
   [
-    { id: "r1", word: "Gold", opts: ["Bold", "Good", "Glad"], ans: "Bold" },
-    { id: "r2", word: "Star", opts: ["Far", "Stay", "Stir"], ans: "Far" },
-    { id: "r3", word: "Play", opts: ["Day", "Plan", "Plow"], ans: "Day" },
-    { id: "r4", word: "Moon", opts: ["Soon", "Man", "Main"], ans: "Soon" }
+    { id: "l7_2_1", prompt: "A pair of ____ for school.", options: ["shoes", "trees", "stars"], ans: "shoes" },
+    { id: "l7_2_2", prompt: "A glass of ____.", options: ["milk", "sand", "brick"], ans: "milk" },
+    { id: "l7_2_3", prompt: "A sheet of ____.", options: ["paper", "water", "smoke"], ans: "paper" },
+    { id: "l7_2_4", prompt: "A swarm of ____ near the flower.", options: ["bees", "boats", "chairs"], ans: "bees" }
   ],
   [
-    { id: "r1", word: "Blue", opts: ["True", "Blow", "Black"], ans: "True" },
-    { id: "r2", word: "Hill", opts: ["Still", "Hall", "Hold"], ans: "Still" },
-    { id: "r3", word: "Sweet", opts: ["Meet", "Sweat", "Seat"], ans: "Meet" },
-    { id: "r4", word: "Kind", opts: ["Find", "King", "Kid"], ans: "Find" }
+    { id: "l7_3_1", prompt: "A bouquet of ____.", options: ["flowers", "rocks", "nails"], ans: "flowers" },
+    { id: "l7_3_2", prompt: "A cup of ____.", options: ["tea", "soil", "wood"], ans: "tea" },
+    { id: "l7_3_3", prompt: "A pack of ____.", options: ["cards", "winds", "hills"], ans: "cards" },
+    { id: "l7_3_4", prompt: "A bowl of ____.", options: ["soup", "glass", "wire"], ans: "soup" }
   ]
 ];
 
 const LEVEL8_SETS = [
   [
-    { id: "q1", q: "1) Which word is a compound word?", opts: ["sunflower", "quickly", "happy", "under"], ansIdx: 0 },
-    { id: "q2", q: "2) Choose the correct homophone: I ________ a letter to my uncle.", opts: ["right", "write", "ride", "rate"], ansIdx: 1 },
-    { id: "q3", q: "3) They ________ playing chess yesterday.", opts: ["was", "is", "were", "am"], ansIdx: 2 },
-    { id: "q4", q: "4) Which word rhymes with 'Bright'?", opts: ["Bring", "Boat", "Bread", "Night"], ansIdx: 3 }
+    { id: "l8_1", prompt: "Which sentence uses a full stop properly?", options: ["I like reading stories.", "i like reading stories", "i like reading stories?"], ansIdx: 0 },
+    { id: "l8_2", prompt: "Which word is a naming word (noun)?", options: ["school", "quickly", "under"], ansIdx: 0 },
+    { id: "l8_3", prompt: "Which word is an action word (verb)?", options: ["jump", "green", "table"], ansIdx: 0 },
+    { id: "l8_4", prompt: "Which word is a describing word (adjective)?", options: ["tall", "run", "book"], ansIdx: 0 },
+    { id: "l8_5", prompt: "Choose the plural of 'leaf'.", options: ["leaves", "leafs", "leafes"], ansIdx: 0 }
   ],
   [
-    { id: "q1", q: "1) Choose the past continuous form: She ________ a poem.", opts: ["was writing", "were writing", "write", "written"], ansIdx: 0 },
-    { id: "q2", q: "2) Which word means 'Very old'?", opts: ["Modern", "Ancient", "Swift", "Curious"], ansIdx: 1 },
-    { id: "q3", q: "3) The cat is hiding ________ the bed.", opts: ["over", "into", "under", "above"], ansIdx: 2 },
-    { id: "q4", q: "4) rain + bow = ________", opts: ["raindrop", "raincoat", "rainfall", "rainbow"], ansIdx: 3 }
+    { id: "l8_2_1", prompt: "Choose the plural of 'child'.", options: ["children", "childs", "childrens"], ansIdx: 0 },
+    { id: "l8_2_2", prompt: "Which word is a noun?", options: ["river", "swim", "bright"], ansIdx: 0 },
+    { id: "l8_2_3", prompt: "Which word is a verb?", options: ["write", "blue", "pencil"], ansIdx: 0 },
+    { id: "l8_2_4", prompt: "Which word is an adjective?", options: ["round", "sing", "ball"], ansIdx: 0 },
+    { id: "l8_2_5", prompt: "Choose the plural of 'box'.", options: ["boxes", "boxs", "boxen"], ansIdx: 0 }
   ],
   [
-    { id: "q1", q: "1) The ________ shines brightly in the sky.", opts: ["sun", "son", "soon", "sin"], ansIdx: 0 },
-    { id: "q2", q: "2) We ________ watching a drama on stage.", opts: ["was", "were", "is", "has"], ansIdx: 1 },
-    { id: "q3", q: "3) Which word rhymes with 'Train'?", opts: ["Tree", "Try", "Rain", "Trim"], ansIdx: 2 },
-    { id: "q4", q: "4) book + shelf = ________", opts: ["bookmark", "bookshop", "booklet", "bookshelf"], ansIdx: 3 }
+    { id: "l8_3_1", prompt: "Choose the plural of 'city'.", options: ["cities", "citys", "cites"], ansIdx: 0 },
+    { id: "l8_3_2", prompt: "Which word is a noun?", options: ["garden", "walk", "soft"], ansIdx: 0 },
+    { id: "l8_3_3", prompt: "Which word is a verb?", options: ["plant", "yellow", "flower"], ansIdx: 0 },
+    { id: "l8_3_4", prompt: "Which word is an adjective?", options: ["kind", "play", "friend"], ansIdx: 0 },
+    { id: "l8_3_5", prompt: "Choose the plural of 'tooth'.", options: ["teeth", "tooths", "toothes"], ansIdx: 0 }
   ]
 ];
-
-/* =====================================================================
-   ZOOM, FULLSCREEN, AUDIO (TTS, STT, DRIVE RECORD) & TONE CUES
-   ===================================================================== */
-let gameZoomLevel = 1.0;
-
-function adjustGameZoom(delta) {
-  gameZoomLevel = Math.max(0.7, Math.min(1.4, Number((gameZoomLevel + delta).toFixed(2))));
-  const stage = document.getElementById("gameZoomStage");
-  const lbl = document.getElementById("zoomLevelLabel");
-  if (stage) {
-    stage.style.transform = gameZoomLevel === 1 ? "" : `scale(${gameZoomLevel})`;
-    stage.style.width = gameZoomLevel > 1 ? `${(100 / gameZoomLevel).toFixed(2)}%` : "100%";
-  }
-  if (lbl) lbl.textContent = `${Math.round(gameZoomLevel * 100)}%`;
-}
-
-function resetGameZoom() {
-  gameZoomLevel = 1.0;
-  adjustGameZoom(0);
-}
-
-function toggleGameFullscreen() {
-  const root = document.getElementById("fullGameCaptureRoot") || document.documentElement;
-  if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-    const req = root.requestFullscreen || root.webkitRequestFullscreen || document.documentElement.requestFullscreen;
-    if (req) req.call(root).catch(() => {});
-  } else {
-    const exit = document.exitFullscreen || document.webkitExitFullscreen;
-    if (exit) exit.call(root).catch(() => {});
-  }
-}
-
-function setMedium(lang) {
-  currentMedium = lang;
-  const enBtn = document.getElementById("langEnBtn");
-  const taBtn = document.getElementById("langTaBtn");
-  if (enBtn && taBtn) {
-    if (lang === "EN") {
-      enBtn.className = "bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer";
-      taBtn.className = "bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer";
-    } else {
-      taBtn.className = "bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer";
-      enBtn.className = "bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer";
-    }
-  }
-  if (typeof renderCurrentLevel === "function") renderCurrentLevel();
-}
-
-function playToneCue(kind) {
-  try {
-    if (typeof Tone === "undefined") return;
-    const synth = new Tone.Synth().toDestination();
-    if (kind === "ok") {
-      synth.triggerAttackRelease("C5", "16n");
-      setTimeout(() => synth.triggerAttackRelease("E5", "16n"), 90);
-      setTimeout(() => synth.triggerAttackRelease("G5", "8n"), 180);
-    } else if (kind === "pick") {
-      synth.triggerAttackRelease("A4", "32n");
-    } else {
-      synth.triggerAttackRelease("E3", "8n");
-    }
-  } catch (e) {}
-}
-
-function speakText(text, key) {
-  if (!("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = /[\u0B80-\u0BFF]/.test(text) ? "ta-IN" : "en-IN";
-  u.rate = 0.92;
-  window.speechSynthesis.speak(u);
-  const st = document.getElementById(`voice-status-${key}`);
-  if (st) st.textContent = "Playing audio...";
-  u.onend = () => { if (st) st.textContent = "Ready"; };
-}
-
-let activeStt = null;
-function startSpeechToText(key, expectedText) {
-  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const st = document.getElementById(`voice-status-${key}`);
-  const btn = document.getElementById(`stt-btn-${key}`);
-  if (!SpeechRec) {
-    if (st) st.textContent = "STT not supported";
-    return;
-  }
-  if (activeStt) {
-    try { activeStt.stop(); } catch (e) {}
-  }
-  const rec = new SpeechRec();
-  rec.lang = currentMedium === "TA" ? "ta-IN" : "en-IN";
-  if (btn) btn.classList.add("listening");
-  if (st) st.textContent = "Listening...";
-  rec.onresult = (e) => {
-    const said = e.results[0][0].transcript || "";
-    if (st) st.textContent = `Heard: "${said}"`;
-  };
-  rec.onerror = () => { if (st) st.textContent = "Try again"; };
-  rec.onend = () => { if (btn) btn.classList.remove("listening"); };
-  activeStt = rec;
-  rec.start();
-}
-
-let activeRec = null;
-let activeRecKey = null;
-let activeRecChunks = [];
-const savedRecordingsMap = {};
-
-async function toggleDriveRecord(key, labelText) {
-  const st = document.getElementById(`voice-status-${key}`);
-  const btn = document.getElementById(`rec-btn-${key}`);
-  if (activeRec && activeRec.state === "recording") {
-    const same = activeRecKey === key;
-    activeRec.stop();
-    if (same) return;
-  }
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    if (st) st.textContent = "Mic unavailable";
-    return;
-  }
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    activeRecChunks = [];
-    activeRecKey = key;
-    activeRec = new MediaRecorder(stream);
-    activeRec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) activeRecChunks.push(ev.data); };
-    activeRec.onstop = () => {
-      stream.getTracks().forEach(t => t.stop());
-      const blob = new Blob(activeRecChunks, { type: activeRec.mimeType || "audio/webm" });
-      if (btn) { btn.classList.remove("recording"); btn.classList.add("saved"); btn.textContent = "● Saved"; }
-      const fileName = `${studentShortCode}_${GAME_SHORT_CODE}_L${currentLevel}_T${currentTrial}_${key}_${Date.now()}.webm`;
-      if (st) st.textContent = `Uploading ${fileName}...`;
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        const b64 = String(reader.result || "").split(",")[1] || "";
-        savedRecordingsMap[key] = { fileName, labelText };
-        fetch(GAS_WEBAPP_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "saveVoiceRecording",
-            folderId: AUDIO_DRIVE_FOLDER_ID,
-            shortCode: studentShortCode,
-            dbStuId: dbStuId,
-            studentName: studentName,
-            gameCode: GAME_SHORT_CODE,
-            level: currentLevel,
-            trial: currentTrial,
-            itemKey: key,
-            promptText: labelText,
-            fileName: fileName,
-            mimeType: blob.type || "audio/webm",
-            audioBase64: b64
-          })
-        }).then(() => { if (st) st.textContent = `Saved: ${fileName}`; })
-          .catch(() => { if (st) st.textContent = "Saved locally"; });
-      };
-      reader.readAsDataURL(blob);
-    };
-    activeRec.start();
-    if (btn) { btn.classList.add("recording"); btn.textContent = "■ Stop"; }
-    if (st) st.textContent = "Recording... tap Stop";
-  } catch (err) {
-    if (st) st.textContent = "Mic permission denied";
-  }
-}
-
-/* =====================================================================
-   PRE-GAME TRIAL STATUS MODAL & BACKEND SYNC
-   ===================================================================== */
-function getTrialKeys24() {
-  const arr = [];
-  for (let l = 1; l <= TOTAL_LEVELS; l++) {
-    for (let t = 1; t <= TRIALS_PER_LEVEL; t++) {
-      arr.push(`L${l}-T${t}`);
-    }
-  }
-  arr.push("upto L8-T3");
-  return arr;
-}
-
-function renderPreGameTrialStatusModal() {
-  const scEl = document.getElementById("preModalShortCode");
-  const gcEl = document.getElementById("preModalGameCode");
-  const badgeEl = document.getElementById("studentInfoBadge");
-  if (scEl) scEl.textContent = studentShortCode;
-  if (gcEl) gcEl.textContent = GAME_DISPLAY_CODE;
-  if (badgeEl) badgeEl.textContent = `${studentShortCode} • ${studentName}`;
-
-  const head = document.getElementById("preGameStatusModalHead");
-  const body = document.getElementById("preGameStatusModalBody");
-  if (!head || !body) return;
-
-  const keys = getTrialKeys24();
-  head.innerHTML = `<tr><th class="text-left">Level-Trial</th>${keys.map(k => `<th>${k}</th>`).join("")}</tr>`;
-
-  const rows = [
-    { label: "Score", field: "scoreText" },
-    { label: "Date(DDMMMYY)", field: "dateStr" },
-    { label: "Time(HH:MM:SS)", field: "timeStr" },
-    { label: "UsedTime(hh:mm:ss)", field: "usedTimeStr" }
-  ];
-
-  body.innerHTML = rows.map(r => {
-    const cells = keys.map(k => {
-      if (k === "upto L8-T3") {
-        let lastVal = "";
-        for (let l = 8; l >= 1 && !lastVal; l--) {
-          for (let t = 3; t >= 1 && !lastVal; t--) {
-            const rec = trialHistoryMap[`L${l}-T${t}`];
-            if (rec && rec[r.field]) lastVal = rec[r.field];
-          }
-        }
-        return `<td class="font-mono font-bold text-indigo-700">${lastVal}</td>`;
-      }
-      const rec = trialHistoryMap[k];
-      const val = rec && rec[r.field] ? rec[r.field] : "";
-      return `<td class="font-mono text-emerald-700">${val}</td>`;
-    }).join("");
-    return `<tr><td class="pre-trial-label-col">${r.label}</td>${cells}</tr>`;
-  }).join("");
-}
-
-function openPreGameTrialStatus() {
-  renderPreGameTrialStatusModal();
-  const m = document.getElementById("preGameTrialStatusModal");
-  if (m) { m.classList.remove("hidden"); m.classList.add("flex"); }
-}
-
-function dismissPreGameTrialStatus() {
-  const m = document.getElementById("preGameTrialStatusModal");
-  if (m) { m.classList.add("hidden"); m.classList.remove("flex"); }
-  toggleGameFullscreen();
-  if (typeof startTimer === "function" && timerInterval === null) startTimer();
-}
-
-async function fetchTrialHistoryFromGAS() {
-  try {
-    const res = await fetch(`${GAS_WEBAPP_URL}?action=getTrialHistory&shortCode=${encodeURIComponent(studentShortCode)}&gameCode=${encodeURIComponent(GAME_SHORT_CODE)}`, { cache: "no-store" });
-    const data = await res.json();
-    const stuHist = (data && data.trialHistoryByStudent && data.trialHistoryByStudent[studentShortCode]) || {};
-    Object.keys(stuHist).forEach(k => {
-      const list = stuHist[k];
-      if (Array.isArray(list) && list.length > 0) {
-        const last = list[list.length - 1];
-        trialHistoryMap[k] = {
-          submitted: true,
-          scoreText: "100%",
-          dateStr: last.date || "",
-          timeStr: last.time || "",
-          usedTimeStr: last.usedTime || ""
-        };
-      }
-    });
-    renderPreGameTrialStatusModal();
-  } catch (e) {}
-}
-
-function syncTrialResultToGAS(score, maxScore, deltaUsed) {
-  const now = new Date();
-  const payload = {
-    action: "saveGameRecord",
-    folderId: AUDIO_DRIVE_FOLDER_ID,
-    gameCode: GAME_SHORT_CODE,
-    activityCode: `6.${currentLevel}`,
-    medium: currentMedium,
-    levelTag: `Level${currentLevel}-${GAME_SHORT_CODE}-6.${currentLevel}`,
-    level: currentLevel,
-    trial: currentTrial,
-    score: score,
-    maxScore: maxScore,
-    elapsedSeconds: deltaUsed,
-    usedTime: formatUsedTimeHHMMSS(deltaUsed),
-    submittedDate: formatDateDDMMMYY(now),
-    submittedTime: formatTimeHHMMSS(now),
-    shortCode: studentShortCode,
-    dbStuId: dbStuId,
-    studentName: studentName,
-    school: schoolName,
-    sessionId: sessionId,
-    recordedAudioClips: savedRecordingsMap
-  };
-
-  fetch(GAS_WEBAPP_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify(payload)
-  }).catch(() => {});
-}
-
-/* =====================================================================
-   LEVELS 6.2 TO 6.8 RENDERERS & EVALUATORS
-   ===================================================================== */
-function renderLevel2_E529() {
-  const set = LEVEL2_SETS[currentSetIndex % LEVEL2_SETS.length];
-  const box = document.getElementById("rowsContainer");
-  box.innerHTML = set.map((item, idx) => `
-    <div id="l2-row-${item.id}" class="row-card-status bg-white border-2 border-slate-200 rounded-xl p-3 flex flex-wrap items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-900">
-      <span class="text-teal-700">${idx + 1}.</span>
-      <span>${item.pre}</span>
-      <select onchange="level2Answers['${item.id}']=this.value" class="eng-select">
-        <option value="">-- select --</option>
-        ${item.opts.map(o => `<option value="${o}" ${level2Answers[item.id] === o ? "selected" : ""}>${o}</option>`).join("")}
-      </select>
-      <span>${item.post}</span>
-    </div>
-  `).join("");
-}
-
-function renderLevel3_E529() {
-  const set = LEVEL3_SETS[currentSetIndex % LEVEL3_SETS.length];
-  const box = document.getElementById("rowsContainer");
-  box.innerHTML = set.map((item, idx) => `
-    <div id="l3-row-${item.id}" class="row-card-status bg-white border-2 border-slate-200 rounded-xl p-3 flex flex-wrap items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-900">
-      <span class="text-purple-700">${idx + 1}.</span>
-      <span>${item.pre}</span>
-      <select onchange="level3Answers['${item.id}']=this.value" class="eng-select">
-        <option value="">-- select --</option>
-        ${item.opts.map(o => `<option value="${o}" ${level3Answers[item.id] === o ? "selected" : ""}>${o}</option>`).join("")}
-      </select>
-      <span>${item.post}</span>
-    </div>
-  `).join("");
-}
-
-function renderLevel4_E529() {
-  const set = LEVEL4_SETS[currentSetIndex % LEVEL4_SETS.length];
-  const box = document.getElementById("rowsContainer");
-  box.innerHTML = set.map((item, idx) => `
-    <div id="l4-row-${item.id}" class="row-card-status bg-white border-2 border-slate-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-extrabold text-slate-900">
-      <span><span class="text-amber-600 mr-1.5">${idx + 1}.</span> ${item.clue}</span>
-      <select onchange="level4Answers['${item.id}']=this.value" class="eng-select">
-        <option value="">-- choose compound word --</option>
-        ${item.opts.map(o => `<option value="${o}" ${level4Answers[item.id] === o ? "selected" : ""}>${o}</option>`).join("")}
-      </select>
-    </div>
-  `).join("");
-}
-
-function renderLevel5_E529() {
-  const set = LEVEL5_SETS[currentSetIndex % LEVEL5_SETS.length];
-  const box = document.getElementById("rowsContainer");
-  const rightShuffled = [...set].reverse();
-  box.innerHTML = `
-    <div class="grid grid-cols-2 gap-3">
-      <div class="space-y-2">
-        ${set.map(item => {
-          const linked = level5Links[item.id];
-          const isSel = level5SelLeft === item.id;
-          return `
-            <div id="l5-left-${item.id}" onclick="level5SelLeft='${item.id}'; renderLevel5_E529();"
-              class="match-node text-xs sm:text-sm flex items-center justify-between ${isSel ? "selected" : ""} ${linked ? "linked" : ""}">
-              <span>${item.left}</span>
-              ${linked ? `<span class="text-[11px] text-sky-700 font-bold">→ ${linked}</span>` : ""}
-            </div>
-          `;
-        }).join("")}
-      </div>
-      <div class="space-y-2">
-        ${rightShuffled.map(item => `
-          <div onclick="if(level5SelLeft){ level5Links[level5SelLeft]='${item.right}'; level5SelLeft=null; renderLevel5_E529(); }"
-            class="match-node text-xs sm:text-sm">
-            ${item.right}
-          </div>
-        `).join("")}
-      </div>
-    </div>
-  `;
-}
-
-function renderLevel6_E529() {
-  const set = LEVEL6_SETS[currentSetIndex % LEVEL6_SETS.length];
-  const box = document.getElementById("rowsContainer");
-  box.innerHTML = set.map((item, idx) => `
-    <div id="l6-row-${item.id}" class="row-card-status bg-white border-2 border-slate-200 rounded-xl p-3 flex flex-wrap items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-900">
-      <span class="text-emerald-700">${idx + 1}.</span>
-      <span>${item.pre}</span>
-      <select onchange="level6Answers['${item.id}']=this.value" class="eng-select">
-        <option value="">-- preposition --</option>
-        ${item.opts.map(o => `<option value="${o}" ${level6Answers[item.id] === o ? "selected" : ""}>${o}</option>`).join("")}
-      </select>
-      <span>${item.post}</span>
-    </div>
-  `).join("");
-}
-
-function renderLevel7_E529() {
-  const set = LEVEL7_SETS[currentSetIndex % LEVEL7_SETS.length];
-  const box = document.getElementById("rowsContainer");
-  box.innerHTML = set.map((item, idx) => `
-    <div id="l7-row-${item.id}" class="row-card-status bg-white border-2 border-slate-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-extrabold text-slate-900">
-      <span><span class="text-orange-600 mr-1.5">${idx + 1}.</span> Rhyming word for <span class="px-2 py-0.5 bg-orange-100 text-orange-900 rounded-lg">${item.word}</span></span>
-      <select onchange="level7Answers['${item.id}']=this.value" class="eng-select">
-        <option value="">-- select rhyme --</option>
-        ${item.opts.map(o => `<option value="${o}" ${level7Answers[item.id] === o ? "selected" : ""}>${o}</option>`).join("")}
-      </select>
-    </div>
-  `).join("");
-}
-
-function renderLevel8_E529() {
-  const set = LEVEL8_SETS[currentSetIndex % LEVEL8_SETS.length];
-  const box = document.getElementById("rowsContainer");
-  box.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">` + set.map(q => `
-    <div id="l8-row-${q.id}" class="row-card-status bg-white border-2 border-slate-200 rounded-xl p-3 space-y-2">
-      <div class="font-extrabold text-xs sm:text-sm text-slate-900">${q.q}</div>
-      <div class="grid grid-cols-2 gap-1.5">
-        ${q.opts.map((opt, i) => `
-          <button type="button" onclick="level8Answers['${q.id}']=${i}; renderLevel8_E529();"
-            class="mcq-opt-btn text-xs sm:text-sm ${level8Answers[q.id] === i ? "selected" : ""}">
-            (${String.fromCharCode(97 + i)}) ${opt}
-          </button>
-        `).join("")}
-      </div>
-    </div>
-  `).join("") + `</div>`;
-}
-
-window.addEventListener("DOMContentLoaded", () => {
-  fetchTrialHistoryFromGAS();
-});
